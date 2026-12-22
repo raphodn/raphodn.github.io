@@ -8,22 +8,26 @@ tags: ["2026", "claude-code", "zed", "git"]
 published: true
 ---
 
-My last post here dates from 2020, so it's about time :sweat_smile:
+Here's a sneak peak of how the coding part of my job is being done. 
 
-One month ago, I switched from VS Code to [Zed](https://zed.dev/), and took a Claude Max subscription. Since then, my day looks like this: Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on its own task.
+## The context
 
-Running several agents in parallel is easy. Keeping control is the hard part: what gets coded, what my editor shows, what gets pushed. Here's the setup I ended up with after a month:
+Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), an open-source public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) on which i maintain on my free time
+- both stack are Django + Vue
+- a Kanban board tracks our tasks, each one requiring 1 or multiple PRs (I like stacks :)
+- in betagouv the CI is long, and workers are shared among the org, so every push has a cost
+- other developers review the PRs (*may review PRs, the norm has now become the exception), so they should be small and easy to follow
+- small PRs are also great for `release-please` changelog & releases, and of course tracking changes with `git blame`
+
+## The tools I use
+
+Beginning of November I finally switched from VS Code to [Zed](https://zed.dev/). I also upgraded my Claude subscription to Max. The goal was to give more room to agents, less to the code, but still be in control and review changes easily before pusing.
+
+Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on its own task. Running several agents in parallel is easy. Keeping control is the hard part: what gets coded, what my editor shows, what gets pushed. Here's the setup I ended up with after a month:
 
 - each session works in **its own git worktree**
 - I review in **the main checkout**, open in Zed
 - nothing gets coded or pushed **without my keyword**
-
-## The context
-
-Most of this comes from [ma cantine](https://github.com/betagouv/ma-cantine), an open-source public-sector web app (Django + Vue) I work on. Two things shape the workflow:
-
-- the CI is long, so every push has a cost
-- other developers review the PRs, so they should be small and easy to follow
 
 The rules themselves live in my global `~/.claude/CLAUDE.md`, so they apply to every project.
 
@@ -82,38 +86,27 @@ Sessions work in their worktrees, I review in the main checkout, and nobody touc
 
 ## Only the keyword counts
 
-Two keywords gate everything: `go code` and `go push`. Here's the (trimmed) excerpt from my `CLAUDE.md`:
-
-```markdown
-- For any change beyond a trivial fix, first present the plan and stop:
-  the PRs (as a stack), the files touched, the approach, the choices you
-  made on your own, and the open questions.
-- Don't write code, create branches or commits until I reply with the keyword `go code`.
-- Only the keyword counts: questions like "can't we already start X?" or
-  approvals like "ok for X" are not a go.
-- Don't push or open a PR by default: commit locally, then stop and let me
-  review first. Push / open the PR only when I reply with the keyword `go push`.
-```
+Two keywords gate everything: `go code` and `go push`.
 
 Why a keyword, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict keyword, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the keyword, a question gets an updated plan, and nothing else.
 
+And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the french administration :)
+
 `go code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
 
-`go push` exists because of the long CI (and the bots that react to every push). I want to review locally first, and push the whole stack of PRs in one go. Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
+`go push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
 
-One last detail: the agent puts the "Reply `go code` to ..." request alone in the last paragraph of its reply. With 3 sessions waiting, a request buried mid-paragraph is easy to miss.
+Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
 
 ## Gotchas
 
 ### Put the worktree inside the repo
 
-On ma cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for the `.env` file by walking up the folders. From `.claude/worktrees/<name>/`, it finds `ma-cantine/.env`. From a folder next to the repo, it finds nothing, and Django crashes at startup.
-
-Lesson: any tool that looks for its config in parent folders will work out of the box if the worktree lives inside the repo. Just make sure git ignores that folder: add `.claude/worktrees/` to the repo's `.gitignore`, or to `.git/info/exclude` if you'd rather not touch the project's files.
+On ma-cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for the `.env` file by walking up the folders. From `.claude/worktrees/<name>/`, it finds `ma-cantine/.env`. From a folder next to the repo, it finds nothing, and Django crashes at startup. Just make sure git ignores that folder: add `.claude/worktrees/` to the repo's `.gitignore`, or to `.git/info/exclude` if you'd rather not touch the project's files.
 
 ### "already used by worktree"
 
-Git refuses to check out a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
+Git refuses to checkout a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
 
 It also works the other way round: a session can't create a worktree on the branch I'm currently reviewing (_already checked out_). For a small tweak, I make it myself in the main checkout. Otherwise, I commit my changes, switch to another branch, and let the session take over.
 
@@ -127,7 +120,7 @@ git worktree add .claude/worktrees/new-filter raphodn/new-filter
 
 ### New commits, not amend
 
-Once a PR is pushed, changes go in new commits on top, never amend or force-push: reviewers need to see what changed since their last review. If the PR is in the middle of a stack, the session rebases the next branches onto it.
+Once a PR is pushed, changes go in new commits on top, rarely amend or force-push: reviewers need to see what changed since their last review. If the PR is in the middle of a stack, the session rebases the next branches onto it.
 
 ### Screenshots for frontend changes
 
@@ -138,21 +131,10 @@ For a PR that changes the UI, reviewers want before/after screenshots. I used to
 - it checks the images itself before using them
 - on `go push`, it attaches them to the PR. Recent versions of `gh` upload images: `gh pr create --attach ./after.png`, and `![after](./after.png)` references in the body are rewritten to the uploaded URL
 
-My rule in `CLAUDE.md` is blunt: "take the screenshots and attach them yourself on `go push`; never ask me to drag them in".
-
-## Takeaways
-
-- **Worktrees for isolation**: one folder and one branch per session, nobody steps on anyone.
-- **The main checkout for review**: one place, mine, and only I change its branch.
-- **Keywords for the gates**: `go code` before the code, `go push` before the push. Everything in between is cheap and local.
-- **Rules in a file**: all of the above lives in `CLAUDE.md`, not in my head or in each prompt.
-
-That last point matters for what's next: I'll likely switch to [Mistral](https://mistral.ai/) at the beginning of 2027. The workflow is plain git plus a rules file, so I'm hoping most of it carries over. I'll report back :smile:
-
 ## Links
 
 - [Zed: Agent Panel](https://zed.dev/docs/ai/agent-panel) and [external agents](https://zed.dev/docs/ai/external-agents)
 - [Claude Code docs](https://code.claude.com/docs/en/overview)
 - [git worktree](https://git-scm.com/docs/git-worktree)
 - [gh stack](https://github.com/github/gh-stack)
-- [ma cantine on GitHub](https://github.com/betagouv/ma-cantine)
+- [Mistral](https://mistral.ai) for what I hope will be my next colleague in 2027 :)
