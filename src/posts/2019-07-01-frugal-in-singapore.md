@@ -1,7 +1,8 @@
 ---
 title: "Frugal in Singapore"
 date: "2019-12-12"
-path: "/blog/frugal-in-singapore"
+path: "/blog/2019/12/12/frugal-in-singapore"
+redirectFrom: "/blog/frugal-in-singapore"
 parent: "blog"
 excerpt: ""
 tags: ["2019"]

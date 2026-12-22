@@ -14,7 +14,7 @@ const blogPostTemplate = path.resolve(`./src/templates/blog-post.js`)
 const tagsTemplate = path.resolve(`./src/templates/tags.js`)
 
 exports.createPages = ({ actions, graphql, getNodes }) => {
-  const { createPage } = actions
+  const { createPage, createRedirect } = actions
   const allNodes = getNodes()
 
   return graphql(`
@@ -31,6 +31,7 @@ exports.createPages = ({ actions, graphql, getNodes }) => {
             frontmatter {
               title
               path
+              redirectFrom
               parent
               tags
               published
@@ -91,6 +92,16 @@ exports.createPages = ({ actions, graphql, getNodes }) => {
           // previous: isPreviousSameType ? previous : null,
         },
       })
+
+      // Old URL (before dates were added to the path): HTML redirect page
+      if (node.frontmatter.redirectFrom) {
+        createRedirect({
+          fromPath: node.frontmatter.redirectFrom,
+          toPath: node.frontmatter.path,
+          isPermanent: true,
+          redirectInBrowser: true,
+        })
+      }
     }, sortedPages)
 
     // Create tag pages
@@ -137,6 +148,7 @@ exports.sourceNodes = ({ actions }) => {
       title: String!
       date: Date
       path: String!
+      redirectFrom: String
       parent: String
       tags: [String!]
       published: Boolean

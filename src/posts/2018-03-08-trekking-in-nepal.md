@@ -1,7 +1,8 @@
 ---
 title: "Trekking in Nepal"
 date: "2018-03-08"
-path: "/blog/trekking-in-nepal"
+path: "/blog/2018/03/08/trekking-in-nepal"
+redirectFrom: "/blog/trekking-in-nepal"
 parent: "blog"
 excerpt: ""
 tags: ["2018", "nepal"]
