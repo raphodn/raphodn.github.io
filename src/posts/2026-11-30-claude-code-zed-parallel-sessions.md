@@ -12,9 +12,10 @@ Here's a sneak peek of how the coding part of my job is being done.
 
 ## The context
 
-Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), an open-source public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time
+Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), a public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time.
+- both are open-source code
 - both stacks are Django + Vue
-- a Kanban board tracks our tasks, each one requiring 1 or multiple PRs (I like stacks :))
+- both  Kanban board tracks our tasks, each one requiring 1 or multiple PRs (I like stacks :))
 - in betagouv the CI is long, and workers are shared among the org, so every push has a cost
 - other developers review the PRs (*may review PRs, the norm has now become the exception), so they should be small and easy to follow
 - small PRs are also great for `release-please` changelog & releases, and of course tracking changes with `git blame`
