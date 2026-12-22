@@ -8,20 +8,20 @@ tags: ["2026", "claude-code", "zed", "git"]
 published: true
 ---
 
-Here's a sneak peak of how the coding part of my job is being done. 
+Here's a sneak peek of how the coding part of my job is being done. 
 
 ## The context
 
-Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), an open-source public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) on which i maintain on my free time
-- both stack are Django + Vue
-- a Kanban board tracks our tasks, each one requiring 1 or multiple PRs (I like stacks :)
+Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), an open-source public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time
+- both stacks are Django + Vue
+- a Kanban board tracks our tasks, each one requiring 1 or multiple PRs (I like stacks :))
 - in betagouv the CI is long, and workers are shared among the org, so every push has a cost
 - other developers review the PRs (*may review PRs, the norm has now become the exception), so they should be small and easy to follow
 - small PRs are also great for `release-please` changelog & releases, and of course tracking changes with `git blame`
 
 ## The tools I use
 
-Beginning of November I finally switched from VS Code to [Zed](https://zed.dev/). I also upgraded my Claude subscription to Max. The goal was to give more room to agents, less to the code, but still be in control and review changes easily before pusing.
+Beginning of November I finally switched from VS Code to [Zed](https://zed.dev/). I also upgraded my Claude subscription to Max. The goal was to give more room to agents, less to the code, but still be in control and review changes easily before pushing.
 
 Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on its own task. Running several agents in parallel is easy. Keeping control is the hard part: what gets coded, what my editor shows, what gets pushed. Here's the setup I ended up with after a month:
 
@@ -90,7 +90,7 @@ Two keywords gate everything: `go code` and `go push`.
 
 Why a keyword, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict keyword, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the keyword, a question gets an updated plan, and nothing else.
 
-And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the french administration :)
+And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the French administration :)
 
 `go code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
 
@@ -106,7 +106,7 @@ On ma-cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for
 
 ### "already used by worktree"
 
-Git refuses to checkout a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
+Git refuses to check out a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
 
 It also works the other way round: a session can't create a worktree on the branch I'm currently reviewing (_already checked out_). For a small tweak, I make it myself in the main checkout. Otherwise, I commit my changes, switch to another branch, and let the session take over.
 
