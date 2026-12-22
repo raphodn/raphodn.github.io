@@ -8,7 +8,7 @@ tags: ["2026", "claude-code", "zed", "git"]
 published: true
 ---
 
-Here's a sneak peek of how the coding part of my job is being done. 
+A year ago, I wrote all my code myself. A lot has changed since: these days, AI agents write most of my production code, several at once. Here's how I keep them in check.
 
 ## The context
 
@@ -21,7 +21,7 @@ Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-can
 - other developers review the PRs (*may review PRs, the norm has now become the exception), so they should be small and easy to follow
 - small PRs are also great for `release-please` changelog & releases, and of course tracking changes with `git blame`
 
-So we're not vibe coding here. Real people rely on these apps every day, and my name is on every commit and every PR. Agents write most of the code, but I'm still accountable for what ships: I check the plan, I review every diff, and I decide what gets pushed.
+So we're not vibe coding here (well not yet 😅). Real people rely on these apps every day, and my name is on every commit and every PR. Agents write most of the code, but I'm still accountable for what ships: I check the plan, I review every diff, and I decide what gets pushed.
 
 ## The tools I use
 
