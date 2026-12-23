@@ -63,7 +63,7 @@ The config maps each commit type to a section of the changelog. Our users and te
 }
 ```
 
-The scope ends up in bold at the start of the line, so `feat(Achats): ...` becomes "**Achats:** ..." under "Nouveautés". With a consistent set of scopes (one per part of the app), the changelog reads well, even for non-developers.
+The scope ends up in bold at the start of the line, so `feat(Login): ...` becomes "**Login:** ..." under "Nouveautés". With a consistent set of scopes (one per part of the app), the changelog reads well, even for non-developers.
 
 ## The `improve` keyword
 
