@@ -21,14 +21,14 @@ release-please reads the commit history of the main branch to build the changelo
 
 A nice side effect: `git blame` now leads straight to the PR and its explanations, instead of to some "wip" commit. Fewer commits on the main branch also means simpler rebases.
 
-Another side effect: it pushes us to make smaller-easy-to-review PRs :)
+Another side effect: it pushes us to make smaller, easy-to-review PRs :)
 
 ## PR titles as Conventional Commits
 
 Since the PR title becomes the commit message, it has to follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format: a type, an optional scope, and a description.
 
 ```text
-feat(Achats): Sécurité: scan les factures via un antivirus
+feat(Login): limite le nombre de tentatives de connexion
 fix(Cantines): ...
 docs: ...
 ```
