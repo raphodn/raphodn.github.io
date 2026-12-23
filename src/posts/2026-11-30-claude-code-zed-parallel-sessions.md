@@ -1,7 +1,7 @@
 ---
 title: "Claude Code in Zed: running several sessions in parallel without losing control"
 date: "2026-11-30"
-path: "/blog/claude-code-zed-parallel-sessions"
+path: "/blog/2026/11/30/claude-code-zed-parallel-sessions"
 parent: "blog"
 excerpt: "Several Claude Code sessions, each in its own git worktree. I review in the main checkout in Zed, and nothing gets coded or pushed without my keyword."
 tags: ["2026", "claude-code", "zed", "git"]
