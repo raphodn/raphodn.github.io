@@ -1,0 +1,144 @@
+---
+title: "Claude Code in Zed: running several sessions in parallel without losing control"
+date: "2026-11-30"
+path: "/blog/2026/11/30/claude-code-zed-parallel-sessions"
+parent: "blog"
+excerpt: "Several Claude Code sessions, each in its own git worktree. I review in the main checkout in Zed, and nothing gets coded or pushed without my keyword."
+tags: ["2026", "claude-code", "zed", "git"]
+published: true
+---
+
+A year ago, I wrote all my code myself. A lot has changed since: these days, AI agents write most of my production code, several at once. Here's how I keep them in check.
+
+## The context
+
+Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), a public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time.
+- both are open-source, with dozens of daily users
+- both are released often, so what gets merged reaches users quickly
+- both stacks are Django + Vue
+- both use a Kanban board to track tasks, each one requiring 1 or multiple PRs (I like stacks :))
+- in betagouv the CI is long, and workers are shared among the org, so every push has a cost
+- other developers review the PRs (*may review PRs, the norm has now become the exception), so they should be small and easy to follow
+- small PRs are also great for `release-please` changelog & releases, and of course tracking changes with `git blame`
+
+So we're not vibe coding here (well not yet 😅). Real people rely on these apps every day, and my name is on every commit and every PR. Agents write most of the code, but I'm still accountable for what ships: I check the plan, I review every diff, and I decide what gets pushed.
+
+## The tools I use
+
+Beginning of November I finally switched from VS Code to [Zed](https://zed.dev/). I also upgraded my Claude subscription to Max. The goal was to give more room to agents, less to the code, but still be in control and review changes easily before pushing.
+
+Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on its own task. Running several agents in parallel is easy. Keeping control is the hard part: what gets coded, what my editor shows, what gets pushed. Here's the setup I ended up with after a month:
+
+- each session works in **its own git worktree**
+- I review in **the main checkout**, open in Zed
+- nothing gets coded or pushed **without my keyword**
+
+The rules themselves live in my global `~/.claude/CLAUDE.md`, so they apply to every project.
+
+## The loop in 6 steps
+
+Here's the layout:
+
+```text
+ma-cantine/                 ← main checkout, open in Zed. Only I change its branch
+├── .env
+└── .claude/worktrees/
+    ├── fix-export/         ← session 1
+    └── new-filter/         ← session 2
+```
+
+And the loop, for each session:
+
+1. **Worktree**: the session creates its own worktree in `.claude/worktrees/<name>/`.
+2. **Branch**: it branches off the base branch (`staging` on ma cantine), with a name prefixed `raphodn/`.
+3. **Plan**: it presents a plan (PRs, files touched, approach, open questions), then stops and waits for `go code`.
+4. **Commit**: it codes, commits locally, then removes its worktree (the branch stays).
+5. **Review**: it ends its report with the command to run, in its own block so I can copy it in one click. I run it myself in the main checkout and review the diff in Zed.
+6. **Push**: nothing is pushed before I reply `go push`.
+
+In practice, steps 1, 2 and 4 are just:
+
+```bash
+git worktree add -b raphodn/new-filter .claude/worktrees/new-filter origin/staging
+# ... code, test, commit ...
+git worktree remove .claude/worktrees/new-filter
+```
+
+And step 5, on my side:
+
+```bash
+git switch raphodn/new-filter
+```
+
+When I have feedback, I give it to the session: it applies it in new commits on top, and I review again. The worktrees are only for the sessions: I never open them. There's one place to review, and it's the main checkout.
+
+![Zed: commit history and diff in the main checkout on the left, a Claude Code session in the Agent Panel on the right, ending with the git switch command and my go push](../images/blog-claude-code-zed.png)
+
+## The golden rule
+
+**A session never runs `git switch` or `git checkout` in the main checkout. Only I change its branch.**
+
+Several sessions run in parallel, and I'm in Zed: the main checkout is shared by everyone. If a session changes its branch, the files change under everyone's feet:
+
+- another session edits or tests the wrong branch
+- my Zed suddenly shows different code
+- uncommitted changes block the switch, or end up on the wrong branch
+
+Hence the worktrees: each session gets its own folder and its own branch. The main checkout stays stable, and I decide what it shows.
+
+Sessions work in their worktrees, I review in the main checkout, and nobody touches the other's folder.
+
+## Only the keyword counts
+
+Two keywords gate everything: `go code` and `go push`.
+
+Why a keyword, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict keyword, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the keyword, a question gets an updated plan, and nothing else.
+
+And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the French administration :)
+
+`go code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
+
+`go push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
+
+Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
+
+## Gotchas
+
+### Put the worktree inside the repo
+
+On ma-cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for the `.env` file by walking up the folders. From `.claude/worktrees/<name>/`, it finds `ma-cantine/.env`. From a folder next to the repo, it finds nothing, and Django crashes at startup. Just make sure git ignores that folder: add `.claude/worktrees/` to the repo's `.gitignore`, or to `.git/info/exclude` if you'd rather not touch the project's files.
+
+### "already used by worktree"
+
+Git refuses to check out a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
+
+It also works the other way round: a session can't create a worktree on the branch I'm currently reviewing (_already checked out_). For a small tweak, I make it myself in the main checkout. Otherwise, I commit my changes, switch to another branch, and let the session take over.
+
+### Touching a branch that's already committed
+
+The session recreates a worktree on the existing branch (no `-b` this time), commits, and removes it again:
+
+```bash
+git worktree add .claude/worktrees/new-filter raphodn/new-filter
+```
+
+### New commits, not amend
+
+Once a PR is pushed, changes go in new commits on top, rarely amend or force-push: reviewers need to see what changed since their last review. If the PR is in the middle of a stack, the session rebases the next branches onto it.
+
+### Screenshots for frontend changes
+
+For a PR that changes the UI, reviewers want before/after screenshots. I used to take them myself, now the session does it:
+
+- it runs the app from a worktree: the backend can reuse the main checkout's virtualenv, but `node_modules` and the frontend build have to be redone
+- it takes the "before" screenshot on the base branch, and the "after" one on its branch. No need for a full browser setup: a headless Chrome (the one Playwright downloads, for example) can do `--screenshot=after.png <url>`
+- it checks the images itself before using them
+- on `go push`, it attaches them to the PR. Recent versions of `gh` upload images: `gh pr create --attach ./after.png`, and `![after](./after.png)` references in the body are rewritten to the uploaded URL
+
+## Links
+
+- [Zed: Agent Panel](https://zed.dev/docs/ai/agent-panel) and [external agents](https://zed.dev/docs/ai/external-agents)
+- [Claude Code docs](https://code.claude.com/docs/en/overview)
+- [git worktree](https://git-scm.com/docs/git-worktree)
+- [gh stack](https://github.com/github/gh-stack)
+- [Mistral](https://mistral.ai) for what I hope will be my next colleague in 2027 :)
