@@ -79,7 +79,7 @@ Custom types need to be declared in two places: in the PR title check (its `type
 
 ## Bonus: less clicking on PRs
 
-While we were at it, two small GitHub Actions to save a few clicks on every PR:
+While we were at it, the [auto-assign-action](https://github.com/kentaro-m/auto-assign-action) saves a few clicks on every PR, with one config file per job:
 
 - automatically assign the PR to its author
 - automatically add the reviewers
