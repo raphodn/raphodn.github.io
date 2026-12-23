@@ -12,7 +12,7 @@ On [ma cantine](https://github.com/betagouv/ma-cantine), shipping to production 
 
 Last December, we switched to [release-please](https://github.com/googleapis/release-please-action). Now every merged PR becomes a line in the changelog, and a release is just one PR to merge. Here's how we got there, step by step.
 
-## One PR = one commit = one changelog line
+## One merged PR = one commit = one changelog line
 
 release-please reads the commit history of the main branch to build the changelog. So the first step was to make that history clean:
 
@@ -21,13 +21,15 @@ release-please reads the commit history of the main branch to build the changelo
 
 A nice side effect: `git blame` now leads straight to the PR and its explanations, instead of to some "wip" commit. Fewer commits on the main branch also means simpler rebases.
 
+Another side effect: it pushes us to make smaller-easy-to-review PRs :)
+
 ## PR titles as Conventional Commits
 
 Since the PR title becomes the commit message, it has to follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format: a type, an optional scope, and a description.
 
 ```text
-feat(Achats): bloquer temporairement les achats en 2027
-fix(Bilans): ...
+feat(Achats): Sécurité: scan les factures via un antivirus
+fix(Cantines): ...
 docs: ...
 ```
 
