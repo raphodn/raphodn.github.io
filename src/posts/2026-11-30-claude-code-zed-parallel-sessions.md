@@ -72,7 +72,7 @@ git switch raphodn/new-filter
 
 When I have feedback, I give it to the session: it applies it in new commits on top, and I review again. The worktrees are only for the sessions: I never open them. There's one place to review, and it's the main checkout.
 
-<!-- TODO screenshot: Zed with the Agent Panel (several threads) and the diff of a branch in the main checkout -->
+![Zed: commit history and diff in the main checkout on the left, a Claude Code session in the Agent Panel on the right, ending with the git switch command and my go push](../images/blog-claude-code-zed.png)
 
 ## The golden rule
 
