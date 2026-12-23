@@ -1,7 +1,7 @@
 ---
 title: "Resolutions (2019)"
 date: "2019-01-01"
-path: "/blog/2019/01/01/resolutions-2019"
+path: "/blog/2019/01/01/resolutions"
 redirectFrom: "/blog/resolutions-2019"
 parent: "blog"
 excerpt: ""
