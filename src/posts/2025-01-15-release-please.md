@@ -1,7 +1,7 @@
 ---
 title: "Automating PR naming, releases and the changelog with release-please"
 date: "2025-01-15"
-path: "/blog/release-please"
+path: "/blog/2025/01/15/release-please"
 parent: "blog"
 excerpt: "Squash & merge, Conventional Commits PR titles and release-please: every merged PR becomes a changelog line, and a release is one PR to merge."
 tags: ["2025", "git", "ci", "release-please"]
