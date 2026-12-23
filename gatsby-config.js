@@ -143,5 +143,7 @@ module.exports = {
         icon: `src/images/icon.png`,
       },
     },
+    // keep last: writes the redirect pages after the build
+    `gatsby-plugin-meta-redirect`,
   ],
 }

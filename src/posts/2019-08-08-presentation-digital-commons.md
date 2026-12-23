@@ -1,7 +1,8 @@
 ---
 title: "A presentation on the digital commons"
 date: "2019-08-08"
-path: "/blog/presentation-digital-commons"
+path: "/blog/2019/08/08/presentation-digital-commons"
+redirectFrom: "/blog/presentation-digital-commons"
 parent: "blog"
 excerpt: ""
 tags: ["digital-commons", "2019"]

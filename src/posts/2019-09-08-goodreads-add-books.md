@@ -1,7 +1,8 @@
 ---
 title: "Adding books programmatically to Goodreads"
 date: "2019-09-08"
-path: "/blog/goodreads-add-books"
+path: "/blog/2019/09/08/goodreads-add-books"
+redirectFrom: "/blog/goodreads-add-books"
 parent: "blog"
 excerpt: ""
 tags: ["goodreads", "2019"]
