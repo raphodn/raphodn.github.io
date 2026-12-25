@@ -3,7 +3,7 @@ title: "Claude Code in Zed: running several sessions in parallel without losing 
 date: "2026-11-30"
 path: "/blog/2026/11/30/claude-code-zed-parallel-sessions"
 parent: "blog"
-excerpt: "Several Claude Code sessions, each in its own git worktree. I review in the main checkout in Zed, and nothing gets coded or pushed without my keyword."
+excerpt: "Several Claude Code sessions, each in its own git worktree. I review in the main checkout in Zed, and nothing gets coded or pushed without my go-ahead."
 tags: ["2026", "claude-code", "zed", "git"]
 published: true
 ---
@@ -31,9 +31,9 @@ Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on 
 
 - each session works in **its own git worktree**
 - I review in **the main checkout**, open in Zed
-- nothing gets coded or pushed **without my keyword**
+- nothing gets coded or pushed **without my go-ahead**
 
-The rules themselves live in my global `~/.claude/CLAUDE.md`, so they apply to every project.
+The rules live in my global `~/.claude/CLAUDE.md` and two skills, so they apply to every project.
 
 ## The loop in 6 steps
 
@@ -49,14 +49,14 @@ ma-cantine/                 ← main checkout, open in Zed. Only I change its br
 
 And the loop, for each session:
 
-1. **Plan**: the session explores the code (read-only), presents a plan (PRs, files touched, approach, open questions), then stops and waits for `go code`.
+1. **Plan**: the session explores the code (read-only), presents a plan (PRs, files touched, approach, open questions), then stops and waits for `/go-code`.
 2. **Worktree**: it creates its own worktree in `.claude/worktrees/<name>/`.
 3. **Branch**: it branches off the base branch (`staging` on ma cantine), with a name prefixed `raphodn/`.
 4. **Commit**: it codes, commits locally, then removes its worktree (the branch stays).
 5. **Review**: it ends its report with the command to run, in its own block so I can copy it in one click. I run it myself in the main checkout and review the diff in Zed.
-6. **Push**: nothing is pushed before I reply `go push`.
+6. **Push**: nothing is pushed before I run `/go-push`.
 
-![The loop: I start a session, it presents a plan, I check it until go code, it creates a worktree and branch, codes and commits, removes the worktree, I git switch and review, then either go push or feedback, which recreates the worktree for new commits](../images/blog-claude-code-zed-loop.png)
+![The loop: I start a session, it presents a plan, I check it until /go-code, it creates a worktree and branch, codes and commits, removes the worktree, I git switch and review, then either /go-push or feedback, which recreates the worktree for new commits](../images/blog-claude-code-zed-loop.png)
 
 In practice, steps 2, 3 and 4 are just:
 
@@ -90,17 +90,22 @@ Hence the worktrees: each session gets its own folder and its own branch. The ma
 
 Sessions work in their worktrees, I review in the main checkout, and nobody touches the other's folder.
 
-## Only the keyword counts
+## Only the command counts
 
-Two keywords gate everything: `go code` and `go push`.
+Two slash commands gate everything: `/go-code` and `/go-push`.
 
-Why a keyword, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict keyword, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the keyword, a question gets an updated plan, and nothing else.
+Why a command, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict signal, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the command, a question gets an updated plan, and nothing else.
 
 And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the French administration :)
 
-`go code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
+I started with plain keywords typed in the chat (`go code`, `go push`), then turned them into [skills](https://code.claude.com/docs/en/skills). Two reasons:
 
-`go push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
+- with `disable-model-invocation: true`, only I can run them: a session can't decide on its own that it got the go
+- the procedure (worktree, commit rules, PR description, stack) lives in the skill and is only loaded when needed, so my `CLAUDE.md` stays short
+
+`/go-code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
+
+`/go-push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
 
 Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
 
@@ -135,7 +140,7 @@ For a PR that changes the UI, reviewers want before/after screenshots. I used to
 - it runs the app from a worktree: the backend can reuse the main checkout's virtualenv, but `node_modules` and the frontend build have to be redone
 - it takes the "before" screenshot on the base branch, and the "after" one on its branch. No need for a full browser setup: a headless Chrome (the one Playwright downloads, for example) can do `--screenshot=after.png <url>`
 - it checks the images itself before using them
-- on `go push`, it attaches them to the PR. Recent versions of `gh` upload images: `gh pr create --attach ./after.png`, and `![after](./after.png)` references in the body are rewritten to the uploaded URL
+- on `/go-push`, it attaches them to the PR. Recent versions of `gh` upload images: `gh pr create --attach ./after.png`, and `![after](./after.png)` references in the body are rewritten to the uploaded URL
 
 ## Links
 

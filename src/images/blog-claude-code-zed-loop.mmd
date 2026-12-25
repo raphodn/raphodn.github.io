@@ -2,13 +2,13 @@ flowchart TD
   A["🧑 start a session with a task"] --> B["🤖 explore, present the plan"]
   B --> C{"🧑 check the plan"}
   C -->|"questions, changes"| B
-  C -->|go code| D["🤖 create a worktree + branch"]
+  C -->|/go-code| D["🤖 create a worktree + branch"]
   D --> E["🤖 code, test, commit"]
   E --> F["🤖 remove the worktree"]
   F --> G["🧑 git switch, review the diff in Zed"]
   G --> H{"🧑 happy?"}
   H -->|feedback| I["🤖 recreate the worktree on the branch"] --> E
-  H -->|go push| J["🤖 push, open the stacked PRs"]
+  H -->|/go-push| J["🤖 push, open the stacked PRs"]
 
   classDef me fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
   classDef session fill:#ffedd5,stroke:#ea580c,color:#7c2d12
