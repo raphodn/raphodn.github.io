@@ -49,14 +49,16 @@ ma-cantine/                 ← main checkout, open in Zed. Only I change its br
 
 And the loop, for each session:
 
-1. **Worktree**: the session creates its own worktree in `.claude/worktrees/<name>/`.
-2. **Branch**: it branches off the base branch (`staging` on ma cantine), with a name prefixed `raphodn/`.
-3. **Plan**: it presents a plan (PRs, files touched, approach, open questions), then stops and waits for `go code`.
+1. **Plan**: the session explores the code (read-only), presents a plan (PRs, files touched, approach, open questions), then stops and waits for `go code`.
+2. **Worktree**: it creates its own worktree in `.claude/worktrees/<name>/`.
+3. **Branch**: it branches off the base branch (`staging` on ma cantine), with a name prefixed `raphodn/`.
 4. **Commit**: it codes, commits locally, then removes its worktree (the branch stays).
 5. **Review**: it ends its report with the command to run, in its own block so I can copy it in one click. I run it myself in the main checkout and review the diff in Zed.
 6. **Push**: nothing is pushed before I reply `go push`.
 
-In practice, steps 1, 2 and 4 are just:
+![The loop: I start a session, it presents a plan, I check it until go code, it creates a worktree and branch, codes and commits, removes the worktree, I git switch and review, then either go push or feedback, which recreates the worktree for new commits](../images/blog-claude-code-zed-loop.png)
+
+In practice, steps 2, 3 and 4 are just:
 
 ```bash
 git worktree add -b raphodn/new-filter .claude/worktrees/new-filter origin/staging
