@@ -18,7 +18,7 @@ module.exports = {
     logoText: 'Raphael Odini',
     defaultTheme: 'dark',
     postsPerPage: 5,
-    showMenuItems: 4,
+    showMenuItems: 5,
     menuMoreText: 'Show more',
     mainMenu: [
       {
@@ -36,6 +36,10 @@ module.exports = {
       {
         title: 'Blog',
         path: '/blog',
+      },
+      {
+        title: 'Uses',
+        path: '/uses',
       },
     ],
   },
