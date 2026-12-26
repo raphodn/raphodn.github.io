@@ -93,15 +93,15 @@ exports.createPages = ({ actions, graphql, getNodes }) => {
         },
       })
 
-      // Old URL (before dates were added to the path): HTML redirect page
-      if (node.frontmatter.redirectFrom) {
+      // Old URL(s) (before dates were added to the path, or moved pages): HTML redirect page
+      forEach(fromPath => {
         createRedirect({
-          fromPath: node.frontmatter.redirectFrom,
+          fromPath,
           toPath: node.frontmatter.path,
           isPermanent: true,
           redirectInBrowser: true,
         })
-      }
+      }, node.frontmatter.redirectFrom || [])
     }, sortedPages)
 
     // Create tag pages
@@ -148,7 +148,7 @@ exports.sourceNodes = ({ actions }) => {
       title: String!
       date: Date
       path: String!
-      redirectFrom: String
+      redirectFrom: [String!]
       parent: String
       tags: [String!]
       published: Boolean
@@ -180,6 +180,13 @@ exports.createResolvers = ({ createResolvers, schema }) => {
     },
     Geometry: {
       __resolveType: (obj, context, info) => obj.type
-    }
+    },
+    Frontmatter: {
+      // Accept a single string or a list in the frontmatter, always return a list
+      redirectFrom: {
+        type: "[String!]",
+        resolve: source => (source.redirectFrom == null ? null : [].concat(source.redirectFrom)),
+      },
+    },
   })
 }
