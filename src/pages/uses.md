@@ -1,6 +1,6 @@
 ---
 title: "Uses"
-date: "2026-12-26"
+date: "2026-12-31"
 path: "/uses"
 excerpt: "The hardware, software and services I use every day."
 published: true
@@ -48,16 +48,14 @@ _Last updated: December 2026. Legend: :book: open source, :fr: french_
 - Signal :book:
 - pCloud: file sync
 
-## Maps
-
-- Organic Maps :book:: offline maps, based on OpenStreetMap data
-
 ## Media
 
 - FreeTube :book: on the laptop, NewPipe :book: on the phone: YouTube without the ads or recommendations
 - Podcast Addict :fr: (see [my favorite podcasts](/lists/podcasts))
 - Calibre :book: for ebooks, OpenComic :book: for comics
 - VLC :book::fr:
+- Deezer :fr: for music
+- Organic Maps :book:: offline maps, based on OpenStreetMap data
 
 ## Sports
 
@@ -71,4 +69,4 @@ I like to keep a history of things (more in [Quantified Life](/lists/quantified-
 
 - Books: Goodreads, and Inventaire.io :book::fr: for the paper books I own
 - Movies: Letterboxd. TV shows: Trakt.tv
-- Music: Deezer :fr:, with last.fm and ListenBrainz :book: in parallel to log what I listen to
+- Music: last.fm and ListenBrainz :book:, in parallel
