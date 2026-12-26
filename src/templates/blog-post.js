@@ -6,11 +6,13 @@ import SEO from '../components/seo'
 import Layout from '../components/layout'
 import Post from '../components/post'
 
-const BlogPostTemplate = ({ data }) => (
+const BlogPostTemplate = ({ data, pageContext }) => (
   <Layout>
     <SEO
       title={data.markdownRemark.frontmatter.title}
       description={data.markdownRemark.frontmatter.excerpt || data.markdownRemark.excerpt.autoExcerpt}
+      type={pageContext.type === 'posts' ? 'article' : 'website'}
+      publishedTime={data.markdownRemark.frontmatter.date}
     />
     <Post
       key={data.markdownRemark.id}
@@ -29,6 +31,9 @@ const BlogPostTemplate = ({ data }) => (
 
 BlogPostTemplate.propTypes = {
   data: PropTypes.object.isRequired,
+  pageContext: PropTypes.shape({
+    type: PropTypes.string,
+  }).isRequired,
   // pageContext: PropTypes.shape({
   //   next: PropTypes.object,
   //   previous: PropTypes.object,

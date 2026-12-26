@@ -2,12 +2,14 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import Helmet from 'react-helmet'
 import { graphql, useStaticQuery } from 'gatsby'
+import { useLocation } from '@reach/router'
 
-const SEO = ({ description, lang, meta, keywords, title }) => {
+const SEO = ({ description, lang, meta, title, type, publishedTime }) => {
   const data = useStaticQuery(graphql`
     query DefaultSEOQuery {
       site {
         siteMetadata {
+          siteUrl
           title
           description
           author
@@ -15,13 +17,16 @@ const SEO = ({ description, lang, meta, keywords, title }) => {
       }
     }
   `)
+  const { pathname } = useLocation()
   const {
+    siteUrl,
     title: siteTitle,
     description: siteDescription,
     author,
   } = data.site.siteMetadata
   const metaTitle = title || siteTitle
   const metaDescription = description || siteDescription
+  const canonicalUrl = `${siteUrl}${pathname}`
 
   return (
     <Helmet
@@ -30,10 +35,20 @@ const SEO = ({ description, lang, meta, keywords, title }) => {
       }}
       title={metaTitle}
       titleTemplate={title ? `${title} :: ${siteTitle}` : siteTitle}
+      link={[
+        {
+          rel: `canonical`,
+          href: canonicalUrl,
+        },
+      ]}
       meta={[
         {
           name: `description`,
           content: metaDescription,
+        },
+        {
+          property: `og:url`,
+          content: canonicalUrl,
         },
         {
           property: `og:title`,
@@ -45,7 +60,7 @@ const SEO = ({ description, lang, meta, keywords, title }) => {
         },
         {
           property: `og:type`,
-          content: `website`,
+          content: type,
         },
         {
           name: `twitter:card`,
@@ -65,10 +80,10 @@ const SEO = ({ description, lang, meta, keywords, title }) => {
         },
       ]
         .concat(
-          keywords.length > 0
+          type === 'article' && publishedTime
             ? {
-                name: `keywords`,
-                content: keywords.join(`, `),
+                property: `article:published_time`,
+                content: publishedTime,
               }
             : [],
         )
@@ -80,21 +95,16 @@ const SEO = ({ description, lang, meta, keywords, title }) => {
 SEO.defaultProps = {
   lang: `en`,
   meta: [],
-  keywords: [
-    'gatsby',
-    'blog',
-    'dark',
-    'light',
-    'personal site',
-  ],
+  type: `website`,
 }
 
 SEO.propTypes = {
   description: PropTypes.string,
   lang: PropTypes.string,
   meta: PropTypes.array,
-  keywords: PropTypes.arrayOf(PropTypes.string),
   title: PropTypes.string,
+  type: PropTypes.oneOf([`website`, `article`]),
+  publishedTime: PropTypes.string,
 }
 
 export default SEO
