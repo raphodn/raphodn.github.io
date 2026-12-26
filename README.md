@@ -9,8 +9,7 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
 
 - [Installation](#installation)
-- [SEO](#seo)
-- [Branches](#branches)
+- [Plugins](#plugins)
 - [Useful resources](#useful-resources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -49,13 +48,30 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
   Automatic: every push to `main` (e.g. a merged PR) builds and deploys the website, with the [Deploy workflow](.github/workflows/deploy.yml). It can also be run manually from the Actions tab.
 
-## SEO
+## Plugins
 
-`/sitemap.xml` and `/robots.txt` are not in the repository: `gatsby-plugin-sitemap` and `gatsby-plugin-robots-txt` (see `gatsby-config.js`) generate them in `public/` at the end of every build, so every page is listed automatically. They are served on the live site at https://raphodn.github.io/sitemap.xml and https://raphodn.github.io/robots.txt. To look at them locally, run `yarn build` and open `public/sitemap.xml` and `public/robots.txt`.
+Gatsby plugins configured in `gatsby-config.js`, in order:
 
-## Branches
+| Plugin | What it does |
+| --- | --- |
+| `babel-preset-gatsby` | Babel preset for Gatsby's JavaScript and JSX |
+| `gatsby-plugin-react-helmet` | Server-side renders the `<head>` tags set with React Helmet (title, meta) |
+| `gatsby-source-filesystem` | Reads `src/images`, `src/posts`, `src/pages` and `src/data` into the GraphQL layer (one entry per folder) |
+| `gatsby-plugin-postcss` | Processes the CSS with PostCSS (imports, mixins, nesting, preset-env, cssnano) |
+| `gatsby-transformer-sharp` / `gatsby-plugin-sharp` | Resize and optimize images, used by `gatsby-image` and `gatsby-remark-images` |
+| `gatsby-transformer-remark` | Turns the markdown files (posts, project pages, `src/pages/*.md`) into HTML, with the remark plugins below |
+| `gatsby-remark-embed-video` | Embeds YouTube / Vimeo videos from a link in markdown |
+| `gatsby-remark-images` | Processes the images referenced in markdown (responsive, lazy-loaded) |
+| `gatsby-remark-prismjs` | Syntax highlighting of code blocks |
+| `gatsby-remark-twemoji-shortcut` | Renders `:emoji:` shortcuts as Twemoji images |
+| `gatsby-remark-external-links` | Opens external links in a new tab with `rel="nofollow noopener noreferrer"` |
+| `gatsby-transformer-json` / `gatsby-transformer-csv` | Expose the JSON and CSV files of `src/data` (work, skills, sitemap page, lists...) in GraphQL |
+| `gatsby-plugin-manifest` | Generates the web manifest and the favicons / app icons from `src/images/icon.png` |
+| `gatsby-plugin-sitemap` | Generates `public/sitemap.xml` at the end of the build, listing every page (served at https://raphodn.github.io/sitemap.xml) |
+| `gatsby-plugin-robots-txt` | Generates `public/robots.txt`, allowing all crawlers and pointing to the sitemap (served at https://raphodn.github.io/robots.txt) |
+| `gatsby-plugin-meta-redirect` | Writes an HTML redirect page for each `createRedirect` (old blog post URLs). Must stay last |
 
-`main` raw code & pages
+The generated files (`public/`) are not committed: run `yarn build` to produce them locally.
 
 ## Useful resources
 
