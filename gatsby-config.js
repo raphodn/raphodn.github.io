@@ -148,6 +148,8 @@ module.exports = {
         icon: `src/images/icon.png`,
       },
     },
+    // Both plugins write into public/ at the end of the build, nothing is committed:
+    // /sitemap.xml lists every page for search engines, /robots.txt points to it.
     {
       resolve: `gatsby-plugin-sitemap`,
       options: {

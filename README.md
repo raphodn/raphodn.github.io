@@ -9,6 +9,7 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
 
 - [Installation](#installation)
+- [SEO](#seo)
 - [Branches](#branches)
 - [Useful resources](#useful-resources)
 
@@ -47,6 +48,10 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 5. Deploy to Github Pages
 
   Automatic: every push to `main` (e.g. a merged PR) builds and deploys the website, with the [Deploy workflow](.github/workflows/deploy.yml). It can also be run manually from the Actions tab.
+
+## SEO
+
+`/sitemap.xml` and `/robots.txt` are not in the repository: `gatsby-plugin-sitemap` and `gatsby-plugin-robots-txt` (see `gatsby-config.js`) generate them in `public/` at the end of every build, so every page is listed automatically. They are served on the live site at https://raphodn.github.io/sitemap.xml and https://raphodn.github.io/robots.txt. To look at them locally, run `yarn build` and open `public/sitemap.xml` and `public/robots.txt`.
 
 ## Branches
 
