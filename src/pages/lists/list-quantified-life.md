@@ -1,6 +1,5 @@
 ---
 title: "Quantified Life"
-date: "2000-01-01"
 path: "/lists/quantified-life"
 parent: "lists"
 excerpt: ""
@@ -10,43 +9,54 @@ published: true
 
 The websites and services I use to track some aspects of my life. It helps to keep tabs on habits and spendings.
 
-_Legend: :book: open source_
+_Legend: :book: open source, :fr: french, :eu: european_
 
 ## News, Podcasts, Content
 
-- Last.fm (music)
-- Goodreads (books)
-- Trakt.tv (movies, documentaries & tv shows)
+- Last.fm and ListenBrainz :book: (music, in parallel)
+- Goodreads (books), and Inventaire.io :book::fr: (the paper books I own)
+- Letterboxd (movies, documentaries)
+- Trakt.tv (tv shows)
+- Podcast Addict :fr: (podcasts)
 
-Other apps that make it easy to download your history: NewPipe, Podcast Addict, (Pocket)
+Other apps that make it easy to download your history: NewPipe :book::eu:
+
+## Notes
+
+- Obsidian (notes & journal, my 2nd brain)
 
 ## Food
 
-- Foursquare (restaurants)
-- Vivino (wine) / [link](https://www.vivino.com/)
-- Untappd (beer) / [link](https://untappd.com/)
+- Open Prices :book::fr: (prices of the products I buy, an Open Food Facts project) / [link](https://prices.openfoodfacts.org/)
 
 ## Health, Sports
 
-- Strava (running & cycling)
+- Strava
 
 ## Mobility, Travel
 
 - Tripline (maps of past trips) / [link](https://www.tripline.net/)
 - MyFlightRadar24 (flights with carbon footprint) / [link](https://my.flightradar24.com/)
 
-## Money
+## Coding
 
-- My Expenses :book: / [link](http://www.myexpenses.mobi/)
-
-## Other
-
-- Loop Habit Tracker :book: / [link](https://github.com/iSoron/uhabits/)
-- RescueTime (understand how you spend your time online) / [link](https://www.rescuetime.com/)
+- GitHub (contribution history)
+- WakaTime (coding time) / [link](https://wakatime.com/)
 
 <br>
 <hr>
 
-## To try out
+## Graveyard
 
-- Tomorrow :book: (carbon footprint of your daily actions) / [link](https://www.tmrow.com/)
+Services I used to track with, but that have since shut down or that I stopped using.
+
+- Foursquare (restaurants, the City Guide app shut down in December 2024)
+- Vivino (wine)
+- Untappd (beer)
+- Trakt.tv for movies → replaced by Letterboxd
+- My Expenses :book: (expenses)
+- Loop Habit Tracker :book: (habits)
+- RescueTime (time spent online)
+- Tomorrow (carbon footprint of daily actions, the app was dropped when the company became Electricity Maps)
+
+_Last updated: December 2026_
