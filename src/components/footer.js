@@ -15,7 +15,7 @@ const Footer = ({ copyrights }) => (
     ) : (
       <>
         <span className={style.footerCopyrights}>
-          © 2019 Raphael Odini
+          © 2019–{new Date().getFullYear()} Raphael Odini
         </span>
         {/* <span className={style.footerCopyrights}>
           Built with <a href="https://www.gatsbyjs.org">Gatsby</a>
