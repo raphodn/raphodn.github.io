@@ -46,17 +46,11 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
 5. Deploy to Github Pages
 
-  ```
-  yarn deploy
-  ```
-
-  Builds and pushes the code to the master branch
+  Automatic: every push to `main` (e.g. a merged PR) builds and deploys the website, with the [Deploy workflow](.github/workflows/deploy.yml). It can also be run manually from the Actions tab.
 
 ## Branches
 
-`master` deployed static website
-
-`development` raw code & pages
+`main` raw code & pages
 
 ## Useful resources
 
