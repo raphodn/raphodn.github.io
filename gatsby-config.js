@@ -7,6 +7,7 @@ const postCSSMixins = require('postcss-mixins')
 
 module.exports = {
   siteMetadata: {
+    siteUrl: `https://raphodn.github.io`,
     title: `Raphael Odini · open-source web developer`,
     description: `A space to share things I care about, projects and notes. Also my resume :)`,
     copyrights: '',
@@ -145,6 +146,20 @@ module.exports = {
         theme_color: `#292a2d`,
         display: `minimal-ui`,
         icon: `src/images/icon.png`,
+      },
+    },
+    {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        exclude: [`/404`, `/404.html`, `/dev-404-page`],
+      },
+    },
+    {
+      resolve: `gatsby-plugin-robots-txt`,
+      options: {
+        host: `https://raphodn.github.io`,
+        sitemap: `https://raphodn.github.io/sitemap.xml`,
+        policy: [{ userAgent: `*`, allow: `/` }],
       },
     },
     // keep last: writes the redirect pages after the build
