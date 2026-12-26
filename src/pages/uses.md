@@ -44,7 +44,7 @@ _Last updated: December 2026. Legend: :book: open source, :fr: french, :eu: euro
 
 - Firefox :book: with uBlock Origin :book:, Dark Reader :book: and Multi-Account Containers :book:. DuckDuckGo as the search engine
 - Mistral Vibe :fr:: AI assistant, as a Firefox sidebar and a mobile app
-- Proton suite :book::eu:
+- Proton suite :book::eu:, La Suite Numérique :book::fr:
 - Signal :book:
 - pCloud :eu:: file sync
 
