@@ -8,7 +8,7 @@ published: true
 
 The tools I use every day, for work and for the rest. Inspired by [uses.tech](https://uses.tech).
 
-_Last updated: December 2026. Legend: :book: open source, :fr: french, :eu: european_
+_Legend: :book: open source, :fr: french, :eu: european_
 
 ## Hardware
 
@@ -34,6 +34,7 @@ _Last updated: December 2026. Legend: :book: open source, :fr: french, :eu: euro
 - **Git**: GitHub (and its mobile app), the GitHub CLI :book:, and [gh stack](https://github.com/github/gh-stack) :book: for stacked PRs
 - **Containers**: Docker
 - **Hosting**: Clever Cloud :fr:, Scalingo :fr:, OVH :fr:
+- **Error monitoring**: Sentry, GlitchTip :book:
 
 ## Notes
 
@@ -52,6 +53,7 @@ _Last updated: December 2026. Legend: :book: open source, :fr: french, :eu: euro
 
 - FreeTube :book: on the laptop, NewPipe :book::eu: on the phone: YouTube without the ads or recommendations
 - Podcast Addict :fr: (see [my favorite podcasts](/lists/podcasts))
+- Substack: newsletters and articles
 - Calibre :book: for ebooks, OpenComic :book: for comics
 - VLC :book::fr:
 - Deezer :fr: for music
@@ -70,3 +72,18 @@ I like to keep a history of things (more in [Quantified Life](/lists/quantified-
 - Books: Goodreads, and Inventaire.io :book::fr: for the paper books I own
 - Movies: Letterboxd. TV shows: Trakt.tv
 - Music: last.fm and ListenBrainz :book:, in parallel
+- Coding time: WakaTime
+
+## Graveyard
+
+Tools I no longer use, and what replaced them.
+
+- VS Code → Zed
+- GitHub Copilot → Claude Code
+- Postman → Bruno
+- Evernote → Notion → Obsidian
+- LastPass → Proton Pass
+- Pocket (shut down in 2025) → Substack
+- RescueTime, f.lux, My Expenses, Loop Habit Tracker
+
+_Last updated: December 2026_
