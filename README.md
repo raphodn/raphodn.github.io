@@ -10,7 +10,6 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
 - [Installation](#installation)
 - [Plugins](#plugins)
-- [Branches](#branches)
 - [Useful resources](#useful-resources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -73,10 +72,6 @@ Gatsby plugins configured in `gatsby-config.js`, in order:
 | `gatsby-plugin-meta-redirect` | Writes an HTML redirect page for each `createRedirect` (old blog post URLs). Must stay last |
 
 The generated files (`public/`) are not committed: run `yarn build` to produce them locally.
-
-## Branches
-
-`main` raw code & pages
 
 ## Useful resources
 
