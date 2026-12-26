@@ -47,26 +47,22 @@
         },
         {
           "name": "Arrondissements of Paris",
-          "url": "/projects/arrondissements-paris",
           "date": "Mar 2017",
           "description": ""
         },
         {
           "name": "Air France routes",
-          "url": "/projects/air-france-routes",
           "date": "Feb 2017",
           "description": ""
         },
         {
           "name": "7 years of last.fm",
-          "url": "/projects/lastfm-analysis",
           "date": "Jan 2017",
           "description": "Analysis of my music habits.",
           "backgroundImage": "url('/images/project-lastfm-analysis-backdrop.png')"
         },
         {
           "name": "Previous website",
-          "url": "/projects/previous-website",
           "date": "Dec 2016",
           "description": ""
         },

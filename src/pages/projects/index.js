@@ -21,21 +21,26 @@ const Projects = ({ data }) => {
           <section key={projectGroupIndex}>
             <h2>{projectGroup.name}</h2>
             <div className="projects-group">
-              {projectGroup.links.map((child, childIndex) => (
-                <Link to={child.url} key={childIndex} className="project-card">
-                  <div className="project-card-image" style={{ backgroundImage: child.backgroundImage ? child.backgroundImage : "url('/images/bcd4e6.jpg')" }}>
-                    {!child.description ? null : (
-                      <div className="project-card-description">
-                        <span className="smaller text-black">{child.description}</span>
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    {child.name}&nbsp;
-                    {!child.date ? null : <span className="smaller text-grey"><i>{child.date}</i></span>}
-                  </div>
-                </Link>
-              ))}
+              {projectGroup.links.map((child, childIndex) => {
+                // cards without a url (e.g. pages that no longer exist) are text-only
+                const CardTag = child.url ? Link : 'div'
+                const cardProps = child.url ? { to: child.url, className: 'project-card' } : { className: 'project-card project-card-static' }
+                return (
+                  <CardTag key={childIndex} {...cardProps}>
+                    <div className="project-card-image" style={{ backgroundImage: child.backgroundImage ? child.backgroundImage : "url('/images/bcd4e6.jpg')" }}>
+                      {!child.description ? null : (
+                        <div className="project-card-description">
+                          <span className="smaller text-black">{child.description}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      {child.name}&nbsp;
+                      {!child.date ? null : <span className="smaller text-grey"><i>{child.date}</i></span>}
+                    </div>
+                  </CardTag>
+                )
+              })}
             </div>
           </section>
         ))}

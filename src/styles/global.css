@@ -88,3 +88,10 @@
   }
 }
 
+/* text-only card: no link, so no clickable hover border */
+.project-card-static:hover {
+  cursor: default;
+  padding: 6px;
+  border: none;
+}
+
