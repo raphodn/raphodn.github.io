@@ -42,6 +42,10 @@ module.exports = {
         title: 'Uses',
         path: '/uses',
       },
+      {
+        title: 'Lists',
+        path: '/lists',
+      },
     ],
   },
   plugins: [
