@@ -8,7 +8,7 @@ published: true
 
 The tools I use every day, for work and for the rest. Inspired by [uses.tech](https://uses.tech).
 
-_Last updated: December 2026. Legend: :book: open source, :fr: french_
+_Last updated: December 2026. Legend: :book: open source, :fr: french, :eu: european_
 
 ## Hardware
 
@@ -44,24 +44,24 @@ _Last updated: December 2026. Legend: :book: open source, :fr: french_
 
 - Firefox :book: with uBlock Origin :book:, Dark Reader :book: and Multi-Account Containers :book:. DuckDuckGo as the search engine
 - Mistral Vibe :fr:: AI assistant, as a Firefox sidebar and a mobile app
-- Proton suite :book:
+- Proton suite :book::eu:
 - Signal :book:
-- pCloud: file sync
+- pCloud :eu:: file sync
 
 ## Media
 
-- FreeTube :book: on the laptop, NewPipe :book: on the phone: YouTube without the ads or recommendations
+- FreeTube :book: on the laptop, NewPipe :book::eu: on the phone: YouTube without the ads or recommendations
 - Podcast Addict :fr: (see [my favorite podcasts](/lists/podcasts))
 - Calibre :book: for ebooks, OpenComic :book: for comics
 - VLC :book::fr:
 - Deezer :fr: for music
-- Organic Maps :book:: offline maps, based on OpenStreetMap data
+- Organic Maps :book::eu:: offline maps, based on OpenStreetMap data
 
 ## Sports
 
 - Strava: log my runs and rides
-- Komoot: plan routes
-- ProCyclingStats: follow pro cycling races and results
+- Komoot :eu:: plan routes
+- ProCyclingStats :eu:: follow pro cycling races and results
 
 ## Tracking
 
