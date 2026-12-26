@@ -70,3 +70,4 @@ I like to keep a history of things (more in [Quantified Life](/lists/quantified-
 - Books: Goodreads, and Inventaire.io :book::fr: for the paper books I own
 - Movies: Letterboxd. TV shows: Trakt.tv
 - Music: last.fm and ListenBrainz :book:, in parallel
+- Coding time: WakaTime, since November 2023
