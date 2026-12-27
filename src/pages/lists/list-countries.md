@@ -10,6 +10,10 @@ published: true
 
 The countries I've lived in, traveled to, or wish to visit one day. There is also a [map version](https://observablehq.com/@raphodn/where-ive-been-map) on Observable.
 
+[![World map of the countries I've lived in, traveled to, or wish to visit](../../images/list-countries-map.png)](https://observablehq.com/@raphodn/where-ive-been-map)
+
+_Legend: blue = lived, red = traveled, green = wishlist_
+
 ## Lived
 
 _The year is when I arrived._
