@@ -75,13 +75,13 @@ exports.createPages = ({ actions, graphql, getNodes }) => {
     // })
 
     // Create each markdown page and post
-    forEach(({ node }, index) => {
-      const previous = index === 0 ? null : sortedPages[index - 1].node;
-      const next =
-        index === sortedPages.length - 1 ? null : sortedPages[index + 1].node;
-      const isNextSameType = getType(node) === (next && getType(next));
-      const isPreviousSameType =
-        getType(node) === (previous && getType(previous));
+    forEach(({ node }) => {
+      // const previous = index === 0 ? null : sortedPages[index - 1].node;
+      // const next =
+      //   index === sortedPages.length - 1 ? null : sortedPages[index + 1].node;
+      // const isNextSameType = getType(node) === (next && getType(next));
+      // const isPreviousSameType =
+      //   getType(node) === (previous && getType(previous));
 
       createPage({
         path: node.frontmatter.path,
@@ -159,7 +159,7 @@ exports.sourceNodes = ({ actions }) => {
   createTypes(typeDefs);
 };
 
-exports.createResolvers = ({ createResolvers, schema }) => {
+exports.createResolvers = ({ createResolvers }) => {
   createResolvers({
     Coordinates: new GraphQLScalarType({
       name: "Coordinates",
@@ -176,10 +176,10 @@ exports.createResolvers = ({ createResolvers, schema }) => {
       parseLiteral: ast => ast.value
     }),
     GeoJSON: {
-      __resolveType: (obj, context, info) => obj.type
+      __resolveType: obj => obj.type
     },
     Geometry: {
-      __resolveType: (obj, context, info) => obj.type
+      __resolveType: obj => obj.type
     },
     Frontmatter: {
       // Accept a single string or a list in the frontmatter, always return a list

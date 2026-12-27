@@ -6,9 +6,8 @@ import Layout from "../../components/layout";
 
 import stylePost from "../../styles/post.module.css";
 
-const randomGenerator = (min, max) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-};
+const randomGenerator = (min, max) =>
+  Math.floor(Math.random() * (max - min + 1)) + min;
 const getRandomQuote = quotesArray => {
   const randomPosition = randomGenerator(0, quotesArray.length - 1);
   return quotesArray[randomPosition].node;

@@ -67,13 +67,13 @@ export default () => {
               }}
             />
             {experience.descriptionProjects?.map((project, projectIndex) => (
-              <p className="padding-left-right-10">
+              <p key={projectIndex} className="padding-left-right-10">
                 <a href={project.url}>
                   <strong>{project.name}</strong>
                 </a>
                 <span
                   dangerouslySetInnerHTML={{ __html: project.description }}
-                ></span>
+                />
               </p>
             ))}
             <div
