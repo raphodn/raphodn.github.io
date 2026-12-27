@@ -41,12 +41,12 @@ export default () => {
 
         {data.workJson.experiences.map((experience, experienceIndex) => (
           <section key={experienceIndex}>
-            <h2>
+            <h2 className="work-heading">
               <b id={experience.id}>{experience.name}</b>
               <span className="padding-left-right-10">|</span>
-              {experience.location}
+              <span>{experience.location}</span>
               <span className="padding-left-right-10">|</span>
-              {experience.dates}
+              <span>{experience.dates}</span>
               {!experience.website ? null : (
                 <span>
                   <span className="padding-left-right-10">|</span>

@@ -27,6 +27,24 @@
 }
 
 
+/* Work */
+
+@media (--phone) {
+  .work-heading {
+    flex-direction: column;
+    align-items: flex-start;
+
+    span {
+      font-size: 1rem;
+    }
+
+    .padding-left-right-10 {
+      display: none;
+    }
+  }
+}
+
+
 /* Projects */
 
 .projects-group {
