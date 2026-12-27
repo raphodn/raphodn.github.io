@@ -1,9 +1,8 @@
 import React from 'react'
-import { Link, graphql } from 'gatsby'
+import { Link } from 'gatsby'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBookmark } from '@fortawesome/free-regular-svg-icons'
-import { faBook, faBookOpen, faBookReader, faHiking } from '@fortawesome/free-solid-svg-icons'
-import { faLeanpub, faTwitter, faTwitterSquare, faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
+import { faBookReader, faHiking } from '@fortawesome/free-solid-svg-icons'
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 
 import SEO from '../components/seo'
 import Layout from '../components/layout'
@@ -28,8 +27,8 @@ export default () => (
       </p>
 
       <p>
-        2 and a half years later it was time to move back to France.
-        I'm currently working as a freelance full-stack developer for <i><a href="https://beta.gouv.fr/" target="_blank" rel="noopener noreferrer">beta.gouv.fr</a></i>.
+        2 and a half years later it was time to move back to France, and to Grenoble.
+        Since January 2020, I've been working as a freelance full-stack developer for <i><a href="https://beta.gouv.fr/" target="_blank" rel="noopener noreferrer">beta.gouv.fr</a></i>.
       </p>
 
       <br />
@@ -37,21 +36,37 @@ export default () => (
       <h2>Work Experiences & Skills</h2>
 
       <p>
-        I have 10 years of experience working as a full-stack developer, on a dozen+ different projects,
+        I have 10+ years of full-stack experience, on a dozen+ different projects,
         in teams of various sizes and nationalities.
       </p>
 
       <p>
-        I've developed and maintained applications using all kinds of languages, frameworks, databases and cloud providers.
-        I'm most comfortable with Javascript & Python.
+        I've developed and maintained products using all kinds of languages, frameworks, databases and cloud providers.
+        I'm most comfortable with Python (Django) & JavaScript (Vue).
       </p>
 
       <p>
-        I enjoy writing clean code and building solid APIs. Open-source by default :)
+        I enjoy writing clean code and building solid APIs. Always user-first, in small iterations. And open-source by default :)
       </p>
 
       <p>
-        See <Link to='/work'>Work experiences</Link> and <Link to='/skills'>Skills</Link> for more details.
+        See <Link to='/work'>Work experiences</Link> for more details, and <Link to='/uses'>Uses</Link> for the tools I work with.
+      </p>
+
+      <br />
+
+      <h2>Open Source</h2>
+
+      <p>
+        Outside of work, I also build and contribute to open-source projects:
+        {' '}<Link to='/projects/openfoodfacts-prices'>Open Prices</Link>,
+        {' '}<Link to='/projects/cinepleinair'>CinéPleinAir</Link>,
+        {' '}<Link to='/projects/epicerie-elefan'>l'Éléfàn</Link>
+        {' '}and the <Link to='/projects/quiz-anthropocene'>Quiz de l'Anthropocène</Link>.
+      </p>
+
+      <p>
+        See <Link to='/projects'>Projects</Link> for the full list.
       </p>
 
       <br />
@@ -62,8 +77,8 @@ export default () => (
         <FontAwesomeIcon icon={faBookReader} />&nbsp;
         <b>Fields I care about</b>
         <br />
-        Data visualization, Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneurship,
-        Data journalism, Education & Civic tech, Blockchain & Decentralization, Graph databases, Zero waste, Sustainability & Resilience,
+        Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneurship,
+        Education & Civic tech, Decentralization, Data journalism & visualization, Zero waste, Sustainability & Resilience,
         Future of food, Maker culture & Low tech, Urbanism & Urbex, Creative code, Contemporary art with a touch of data
       </p>
 
@@ -71,7 +86,7 @@ export default () => (
         <FontAwesomeIcon icon={faHiking} />&nbsp;
         <b>A subset of activities I enjoy doing</b>
         <br />
-        Reading & Learning, Football, Hiking, Cycling, Piano, Snowboard, Sailing, Backpacking, Origami, Stargazing
+        Reading & Learning, Football, Hiking & trail running, Cycling, Piano, Snowboard, Sailing, Backpacking, Tinkering, Stargazing
       </p>
 
       <br />
@@ -79,11 +94,11 @@ export default () => (
       <h2>Elsewhere Online</h2>
 
       <p>
-      <FontAwesomeIcon icon={faLinkedin} />&nbsp;
-        My professional background on <a href="https://www.linkedin.com/in/raphaelodini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <FontAwesomeIcon icon={faLinkedin} />&nbsp;
+        <a href="https://www.linkedin.com/in/raphaelodini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <br />
         <FontAwesomeIcon icon={faGithub} />&nbsp;
-        Check out my code on <a href="https://github.com/raphodn" target="_blank" rel="noopener noreferrer">Github</a>
+        <a href="https://github.com/raphodn" target="_blank" rel="noopener noreferrer">GitHub</a> (@raphodn)
       </p>
 
       <br />
@@ -96,13 +111,3 @@ export default () => (
     </Layout>
   </>
 )
-
-// export const query = graphql`
-//   query {
-//     site {
-//       siteMetadata {
-//         title
-//       }
-//     }
-//   }
-// `
