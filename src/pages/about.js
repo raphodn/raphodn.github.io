@@ -59,7 +59,7 @@ export default () => (
 
       <p>
         Outside of work, I also build and contribute to open-source projects:
-        {' '}<Link to='/projects/openfoodfacts-prices'>Open Prices</Link> (which I started and maintain),
+        {' '}<Link to='/projects/openfoodfacts-prices'>Open Prices</Link>,
         {' '}<Link to='/projects/cinepleinair'>CinéPleinAir</Link>,
         {' '}<Link to='/projects/epicerie-elefan'>l'Éléfàn</Link>
         {' '}and the <Link to='/projects/quiz-anthropocene'>Quiz de l'Anthropocène</Link>.
@@ -77,8 +77,8 @@ export default () => (
         <FontAwesomeIcon icon={faBookReader} />&nbsp;
         <b>Fields I care about</b>
         <br />
-        Data journalism & visualization, Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneurship,
-        Education & Civic tech, Decentralization, Zero waste, Sustainability & Resilience,
+        Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneurship,
+        Education & Civic tech, Decentralization, Data journalism & visualization, Zero waste, Sustainability & Resilience,
         Future of food, Maker culture & Low tech, Urbanism & Urbex, Creative code, Contemporary art with a touch of data
       </p>
 
@@ -87,10 +87,6 @@ export default () => (
         <b>A subset of activities I enjoy doing</b>
         <br />
         Reading & Learning, Football, Hiking & trail running, Cycling, Piano, Snowboard, Sailing, Backpacking, Tinkering, Stargazing
-      </p>
-
-      <p>
-        I also keep <Link to='/lists'>Lists</Link> of things I like, and write on the <Link to='/blog'>Blog</Link> from time to time.
       </p>
 
       <br />
