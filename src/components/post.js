@@ -29,6 +29,15 @@ const Post = ({
     <div className={`${style.post} ${!html ? style.postShort : ''}`}>
       <div className={style.postContent}>
         <h1 className={style.title}>
+          {/* Parent breadcrumb, only on full pages */}
+          {html && parent ? (
+            <span className={style.breadcrumb}>
+              <Link to={`/${parent}`}>
+                {parent.charAt(0).toUpperCase() + parent.slice(1)}
+              </Link>
+              &nbsp;/&nbsp;
+            </span>
+          ) : null}
           <Link to={path}>{title}</Link>
         </h1>
         <div className={style.meta}>
