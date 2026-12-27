@@ -19,7 +19,7 @@ module.exports = {
     logoText: 'Raphael Odini',
     defaultTheme: 'dark',
     postsPerPage: 5,
-    showMenuItems: 5,
+    showMenuItems: 6,
     menuMoreText: 'Show more',
     mainMenu: [
       {
