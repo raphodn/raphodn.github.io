@@ -17,8 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+        id: node
         with:
           node-version: 24
-          cache: yarn
-      - run: yarn install --frozen-lockfile
+      # Includes the pngquant and mozjpeg binaries, which yarn's own cache doesn't
+      - uses: actions/cache@v6
+        id: node-modules
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('yarn.lock') }}
+      # Retry: downloading these binaries from GitHub sometimes fails with a 503
+      - if: steps.node-modules.outputs.cache-hit != 'true'
+        run: |
+          yarn install --frozen-lockfile ||
+            (sleep 30 && yarn install --frozen-lockfile) ||
+            (sleep 30 && yarn install --frozen-lockfile)
       - run: yarn build
