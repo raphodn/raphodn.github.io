@@ -1,0 +1,14 @@
+# Local hooks: use the versions of package.json, same as the CI
+repos:
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: npx --no-install prettier --write
+        language: system
+        files: ^([^/]+\.js|src/.*\.(js|css))$
+      - id: eslint
+        name: eslint
+        entry: npx --no-install eslint
+        language: system
+        files: \.js$
