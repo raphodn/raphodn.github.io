@@ -36,17 +36,17 @@ export default () => (
       <h2>Work Experiences & Skills</h2>
 
       <p>
-        I've been working as a full-stack developer since 2015, on a dozen+ different projects,
+        I have 10+ years of full-stack experience, on a dozen+ different projects,
         in teams of various sizes and nationalities.
       </p>
 
       <p>
-        I've developed and maintained applications using all kinds of languages, frameworks, databases and cloud providers.
+        I've developed and maintained products using all kinds of languages, frameworks, databases and cloud providers.
         I'm most comfortable with Python (Django) & JavaScript (Vue).
       </p>
 
       <p>
-        I enjoy writing clean code and building solid APIs. Open-source by default :)
+        I enjoy writing clean code and building solid APIs. Always user-first, in small iterations. And open-source by default :)
       </p>
 
       <p>
