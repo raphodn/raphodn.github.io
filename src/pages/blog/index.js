@@ -1,17 +1,17 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { graphql } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { graphql } from "gatsby";
 
-import SEO from '../../components/seo'
-import Layout from '../../components/layout'
-import Post from '../../components/post'
+import SEO from "../../components/seo";
+import Layout from "../../components/layout";
+import Post from "../../components/post";
 // import Navigation from '../../components/navigation'
 
 // const Blog = ({ data, pageContext: { nextPagePath, previousPagePath } }) => {
 const Blog = ({ data }) => {
   const {
-    allMarkdownRemark: { edges: posts },
-  } = data
+    allMarkdownRemark: { edges: posts }
+  } = data;
 
   return (
     <>
@@ -38,27 +38,25 @@ const Blog = ({ data }) => {
         /> */}
       </Layout>
     </>
-  )
-}
+  );
+};
 
 Blog.propTypes = {
-  data: PropTypes.object.isRequired,
+  data: PropTypes.object.isRequired
   // pageContext: PropTypes.shape({
   //   nextPagePath: PropTypes.string,
   //   previousPagePath: PropTypes.string,
   // }),
-}
+};
 
 export const postsQuery = graphql`
   {
     allMarkdownRemark(
       filter: {
-        fileAbsolutePath: { regex: "//posts//" },
+        fileAbsolutePath: { regex: "//posts//" }
         frontmatter: { published: { eq: true } }
       }
-      sort: {
-        fields: [frontmatter___date], order: DESC
-      }
+      sort: { fields: [frontmatter___date], order: DESC }
     ) {
       edges {
         node {
@@ -90,6 +88,6 @@ export const postsQuery = graphql`
       }
     }
   }
-`
+`;
 
-export default Blog
+export default Blog;

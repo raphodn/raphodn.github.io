@@ -1,30 +1,31 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { graphql, Link } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { graphql, Link } from "gatsby";
 
-import SEO from '../components/seo'
-import Layout from '../components/layout'
-import Post from '../components/post'
-import Navigation from '../components/navigation'
+import SEO from "../components/seo";
+import Layout from "../components/layout";
+import Post from "../components/post";
+import Navigation from "../components/navigation";
 
 // import '../styles/layout.css'
 
 const Tags = ({
   data,
-  pageContext: { nextPagePath, previousPagePath, tag },
+  pageContext: { nextPagePath, previousPagePath, tag }
 }) => {
   const {
-    allMarkdownRemark: { edges: posts },
-  } = data
+    allMarkdownRemark: { edges: posts }
+  } = data;
 
   return (
     <>
       <SEO />
       <Layout>
         <div className="infoBanner">
-          Posts with tag: <span style={{ fontWeight: 'bold' }}>#{tag}</span>
-          <span style={{ float: 'right' }}>
-            <Link to="/blog">Remove filter</Link> | <Link to="/blog/tags">All tags</Link>
+          Posts with tag: <span style={{ fontWeight: "bold" }}>#{tag}</span>
+          <span style={{ float: "right" }}>
+            <Link to="/blog">Remove filter</Link> |{" "}
+            <Link to="/blog/tags">All tags</Link>
           </span>
         </div>
 
@@ -48,27 +49,25 @@ const Tags = ({
         />
       </Layout>
     </>
-  )
-}
+  );
+};
 
 Tags.propTypes = {
   data: PropTypes.object.isRequired,
   pageContext: PropTypes.shape({
     nextPagePath: PropTypes.string,
-    previousPagePath: PropTypes.string,
-  }),
-}
+    previousPagePath: PropTypes.string
+  })
+};
 
 export const postsQuery = graphql`
   query($limit: Int!, $skip: Int!, $tag: String!) {
     allMarkdownRemark(
       filter: {
-        fileAbsolutePath: { regex: "//posts//" },
+        fileAbsolutePath: { regex: "//posts//" }
         frontmatter: { tags: { in: [$tag] }, published: { eq: true } }
       }
-      sort: {
-        fields: [frontmatter___date], order: DESC
-      }
+      sort: { fields: [frontmatter___date], order: DESC }
       limit: $limit
       skip: $skip
     ) {
@@ -101,6 +100,6 @@ export const postsQuery = graphql`
       }
     }
   }
-`
+`;
 
-export default Tags
+export default Tags;

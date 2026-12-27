@@ -1,23 +1,24 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { graphql, Link } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { graphql, Link } from "gatsby";
 
-import SEO from '../../components/seo'
-import Layout from '../../components/layout'
+import SEO from "../../components/seo";
+import Layout from "../../components/layout";
 
 const Lists = ({ data }) => {
   const {
-    allMarkdownRemark: { edges: lists },
-  } = data
+    allMarkdownRemark: { edges: lists }
+  } = data;
 
   return (
     <>
       <SEO />
       <Layout>
         <h1>Lists</h1>
-        
+
         <p>
-          I like to make lists. This page will serve the purpose to list those lists :)
+          I like to make lists. This page will serve the purpose to list those
+          lists :)
         </p>
 
         <ul className="margin-top-0">
@@ -29,23 +30,21 @@ const Lists = ({ data }) => {
         </ul>
       </Layout>
     </>
-  )
-}
+  );
+};
 
 Lists.propTypes = {
-  data: PropTypes.object.isRequired,
-}
+  data: PropTypes.object.isRequired
+};
 
 export const listsQuery = graphql`
   {
     allMarkdownRemark(
       filter: {
-        fileAbsolutePath: { regex: "//lists//" },
+        fileAbsolutePath: { regex: "//lists//" }
         frontmatter: { published: { eq: true } }
       }
-      sort: {
-        fields: [frontmatter___title], order: ASC
-      }
+      sort: { fields: [frontmatter___title], order: ASC }
     ) {
       edges {
         node {
@@ -77,6 +76,6 @@ export const listsQuery = graphql`
       }
     }
   }
-`
+`;
 
-export default Lists
+export default Lists;

@@ -1,15 +1,15 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { graphql, Link } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { graphql, Link } from "gatsby";
 
-import SEO from '../components/seo'
-import Layout from '../components/layout'
+import SEO from "../components/seo";
+import Layout from "../components/layout";
 
 const Sitemap = ({ data }) => {
   const {
     allMarkdownRemark: { edges: posts },
-    sitemapJson,
-  } = data
+    sitemapJson
+  } = data;
 
   return (
     <>
@@ -23,34 +23,52 @@ const Sitemap = ({ data }) => {
             <ul className="margin-top-0">
               {/* sitemapJson children */}
               {sitemapGroup.links.map((child, childIndex) => (
-                <li key={childIndex}><Link to={child.url}>{child.name}</Link></li>
+                <li key={childIndex}>
+                  <Link to={child.url}>{child.name}</Link>
+                </li>
               ))}
               {/* Projects children */}
-              {!(sitemapGroup.name === 'Projects') ? null : (
-                posts.filter(edge => edge.node.frontmatter.path.startsWith('/project')).map(({ node }) => (
-                  <li key={node.frontmatter.path}>
-                    <Link to={node.frontmatter.path}>{node.frontmatter.title}</Link>
-                  </li>
-                ))
-              )}
+              {!(sitemapGroup.name === "Projects")
+                ? null
+                : posts
+                    .filter(edge =>
+                      edge.node.frontmatter.path.startsWith("/project")
+                    )
+                    .map(({ node }) => (
+                      <li key={node.frontmatter.path}>
+                        <Link to={node.frontmatter.path}>
+                          {node.frontmatter.title}
+                        </Link>
+                      </li>
+                    ))}
             </ul>
           </section>
         ))}
 
         <h2>Blog Posts</h2>
         <ul className="margin-top-0">
-          <li><Link to='/blog'>Blog Home</Link></li>
-          <li><Link to='/blog/tags'>Blog Tags</Link></li>
-          {posts.filter(edge => edge.node.frontmatter.path.startsWith('/blog')).map(({ node }) => (
-            <li key={node.frontmatter.path}>
-              <Link to={node.frontmatter.path}>{node.frontmatter.date}: {node.frontmatter.title}</Link>
-            </li>
-          ))}
+          <li>
+            <Link to="/blog">Blog Home</Link>
+          </li>
+          <li>
+            <Link to="/blog/tags">Blog Tags</Link>
+          </li>
+          {posts
+            .filter(edge => edge.node.frontmatter.path.startsWith("/blog"))
+            .map(({ node }) => (
+              <li key={node.frontmatter.path}>
+                <Link to={node.frontmatter.path}>
+                  {node.frontmatter.date}: {node.frontmatter.title}
+                </Link>
+              </li>
+            ))}
         </ul>
 
         <h2>Other</h2>
         <ul className="margin-top-0">
-          <li><Link to='/404'>404</Link></li>
+          <li>
+            <Link to="/404">404</Link>
+          </li>
         </ul>
 
         <br />
@@ -59,22 +77,18 @@ const Sitemap = ({ data }) => {
         <i>Last updated: {sitemapJson.updated_at}</i>
       </Layout>
     </>
-  )
-}
+  );
+};
 
 Sitemap.propTypes = {
-  data: PropTypes.object.isRequired,
-}
+  data: PropTypes.object.isRequired
+};
 
 export const postsQuery = graphql`
   {
     allMarkdownRemark(
-      filter: {
-        frontmatter: { published: { eq: true } }
-      }
-      sort: {
-        fields: [frontmatter___date], order: ASC
-      }
+      filter: { frontmatter: { published: { eq: true } } }
+      sort: { fields: [frontmatter___date], order: ASC }
     ) {
       edges {
         node {
@@ -103,7 +117,7 @@ export const postsQuery = graphql`
           }
         }
       }
-    },
+    }
     sitemapJson {
       updated_at(formatString: "DD MMMM YYYY")
       sitemapGroups {
@@ -115,6 +129,6 @@ export const postsQuery = graphql`
       }
     }
   }
-`
+`;
 
-export default Sitemap
+export default Sitemap;
