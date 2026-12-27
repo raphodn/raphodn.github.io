@@ -26,4 +26,4 @@ The goal is to publish a similar report in March 2017, but this time going much 
 
 ## Go further
 
-The final report can be viewed [here](https://www.oxfam.org/sites/www.oxfam.org/files/bp-opening-vaults-banks-tax-havens-270317-en_0.pdf).
+The final report can be viewed [here](https://policy-practice.oxfam.org/resources/opening-the-vaults-the-use-of-tax-havens-by-europes-biggest-banks-620234/).

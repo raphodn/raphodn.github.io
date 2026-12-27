@@ -14,18 +14,14 @@ published: true
 
 After a couple of orders, I started to get curious about our ordering patterns: which products and brands we bought the most, where these products were coming from, if there were any closer/local alternatives, etc.
 
-Singapore is a (very) small country, more than 90% of it's food is imported ([source]((https://www.channelnewsasia.com/news/singapore/singapore-produce-30-own-food-up-from-10-nutritional-needs-11320426))). There are some urban farms, and some products are also baked or 'assembled' in Singapore. But most of what we buy is imported from neighboring Malaysia, Thailand, China, and Australia. And if I were to buy French products, well they most likely would be coming from France :)
+Singapore is a (very) small country, more than 90% of its food is imported ([source](https://web.archive.org/web/20210503133858/https://www.channelnewsasia.com/news/singapore/singapore-produce-30-own-food-up-from-10-nutritional-needs-11320426)). There are some urban farms, and some products are also baked or 'assembled' in Singapore. But most of what we buy is imported from neighboring Malaysia, Thailand, China, and Australia. And if I were to buy French products, well they most likely would be coming from France :)
 
 ![Made in Singapore](../../images/project-openfoodfacts-redmart-made-in-singapore.png)
 _Examples of products 'Made in Singapore'_
 
-## Product informations
-
-WIP (barcodes, labels (Healthier Choice Singapore), database, apis, Open Food Facts)
-
 ## Demo
 
-WIP: https://observablehq.com/@raphodn/openfoodfacts-x-redmart
+https://observablehq.com/@raphodn/openfoodfacts-x-redmart
 
 Also a couple of Python Notebooks for interacting with the Redmart & Open Food Facts APIs.
 
