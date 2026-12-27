@@ -1,52 +1,52 @@
-const postCssPresetEnv = require(`postcss-preset-env`)
-const postCSSNested = require('postcss-nested')
-const postCSSUrl = require('postcss-url')
-const postCSSImports = require('postcss-import')
-const cssnano = require('cssnano')
-const postCSSMixins = require('postcss-mixins')
+const postCssPresetEnv = require(`postcss-preset-env`);
+const postCSSNested = require("postcss-nested");
+const postCSSUrl = require("postcss-url");
+const postCSSImports = require("postcss-import");
+const cssnano = require("cssnano");
+const postCSSMixins = require("postcss-mixins");
 
 module.exports = {
   siteMetadata: {
     siteUrl: `https://raphodn.github.io`,
     title: `Raphael Odini · open-source web developer`,
     description: `A space to share things I care about, projects and notes. Also my resume :)`,
-    copyrights: '',
+    copyrights: "",
     author: `@raphodn`,
     logo: {
-      src: '',
-      alt: '',
+      src: "",
+      alt: ""
     },
-    logoText: 'Raphael Odini',
-    defaultTheme: 'dark',
+    logoText: "Raphael Odini",
+    defaultTheme: "dark",
     postsPerPage: 5,
     showMenuItems: 6,
-    menuMoreText: 'Show more',
+    menuMoreText: "Show more",
     mainMenu: [
       {
-        title: 'About',
-        path: '/about',
+        title: "About",
+        path: "/about"
       },
       {
-        title: 'Work',
-        path: '/work',
+        title: "Work",
+        path: "/work"
       },
       {
-        title: 'Projects',
-        path: '/projects',
+        title: "Projects",
+        path: "/projects"
       },
       {
-        title: 'Blog',
-        path: '/blog',
+        title: "Blog",
+        path: "/blog"
       },
       {
-        title: 'Uses',
-        path: '/uses',
+        title: "Uses",
+        path: "/uses"
       },
       {
-        title: 'Lists',
-        path: '/lists',
-      },
-    ],
+        title: "Lists",
+        path: "/lists"
+      }
+    ]
   },
   plugins: [
     `babel-preset-gatsby`,
@@ -55,29 +55,29 @@ module.exports = {
       resolve: `gatsby-source-filesystem`,
       options: {
         name: `images`,
-        path: `${__dirname}/src/images`,
-      },
+        path: `${__dirname}/src/images`
+      }
     },
     {
       resolve: `gatsby-source-filesystem`,
       options: {
         name: `posts`,
-        path: `${__dirname}/src/posts`,
-      },
+        path: `${__dirname}/src/posts`
+      }
     },
     {
       resolve: `gatsby-source-filesystem`,
       options: {
         name: `pages`,
-        path: `${__dirname}/src/pages`,
-      },
+        path: `${__dirname}/src/pages`
+      }
     },
     {
       resolve: `gatsby-source-filesystem`,
       options: {
         name: `data`,
-        path: `${__dirname}/src/data`,
-      },
+        path: `${__dirname}/src/data`
+      }
     },
     {
       resolve: `gatsby-plugin-postcss`,
@@ -88,15 +88,15 @@ module.exports = {
           postCSSMixins(),
           postCSSNested(),
           postCssPresetEnv({
-            importFrom: 'src/styles/variables.css',
+            importFrom: "src/styles/variables.css",
             stage: 1,
-            preserve: false,
+            preserve: false
           }),
           cssnano({
-            preset: 'default',
-          }),
-        ],
-      },
+            preset: "default"
+          })
+        ]
+      }
     },
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
@@ -105,38 +105,38 @@ module.exports = {
       options: {
         plugins: [
           {
-            resolve: 'gatsby-remark-embed-video',
+            resolve: "gatsby-remark-embed-video",
             options: {
               related: false,
-              noIframeBorder: true,
-            },
+              noIframeBorder: true
+            }
           },
           {
             resolve: `gatsby-remark-images`,
             options: {
               maxWidth: 800,
-              quality: 100,
-            },
+              quality: 100
+            }
           },
           {
             resolve: `gatsby-remark-prismjs`,
             options: {
-              classPrefix: 'language-',
+              classPrefix: "language-",
               inlineCodeMarker: null,
               aliases: {},
               showLineNumbers: false,
-              noInlineHighlight: false,
-            },
+              noInlineHighlight: false
+            }
           },
           {
             resolve: `gatsby-remark-twemoji-shortcut`,
-            options: {},
+            options: {}
           },
           {
-            resolve: `gatsby-remark-external-links`,
-          },
-        ],
-      },
+            resolve: `gatsby-remark-external-links`
+          }
+        ]
+      }
     },
     `gatsby-transformer-json`,
     `gatsby-transformer-csv`,
@@ -149,26 +149,26 @@ module.exports = {
         background_color: `#292a2d`,
         theme_color: `#292a2d`,
         display: `minimal-ui`,
-        icon: `src/images/icon.png`,
-      },
+        icon: `src/images/icon.png`
+      }
     },
     // Both plugins write into public/ at the end of the build, nothing is committed:
     // /sitemap.xml lists every page for search engines, /robots.txt points to it.
     {
       resolve: `gatsby-plugin-sitemap`,
       options: {
-        exclude: [`/404`, `/404.html`, `/dev-404-page`],
-      },
+        exclude: [`/404`, `/404.html`, `/dev-404-page`]
+      }
     },
     {
       resolve: `gatsby-plugin-robots-txt`,
       options: {
         host: `https://raphodn.github.io`,
         sitemap: `https://raphodn.github.io/sitemap.xml`,
-        policy: [{ userAgent: `*`, allow: `/` }],
-      },
+        policy: [{ userAgent: `*`, allow: `/` }]
+      }
     },
     // keep last: writes the redirect pages after the build
-    `gatsby-plugin-meta-redirect`,
-  ],
-}
+    `gatsby-plugin-meta-redirect`
+  ]
+};

@@ -1,17 +1,20 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { graphql } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { graphql } from "gatsby";
 
-import SEO from '../components/seo'
-import Layout from '../components/layout'
-import Post from '../components/post'
+import SEO from "../components/seo";
+import Layout from "../components/layout";
+import Post from "../components/post";
 
 const BlogPostTemplate = ({ data, pageContext }) => (
   <Layout>
     <SEO
       title={data.markdownRemark.frontmatter.title}
-      description={data.markdownRemark.frontmatter.excerpt || data.markdownRemark.excerpt.autoExcerpt}
-      type={pageContext.type === 'posts' ? 'article' : 'website'}
+      description={
+        data.markdownRemark.frontmatter.excerpt ||
+        data.markdownRemark.excerpt.autoExcerpt
+      }
+      type={pageContext.type === "posts" ? "article" : "website"}
       publishedTime={data.markdownRemark.frontmatter.date}
     />
     <Post
@@ -27,18 +30,18 @@ const BlogPostTemplate = ({ data, pageContext }) => (
       // nextPost={pageContext.next}
     />
   </Layout>
-)
+);
 
 BlogPostTemplate.propTypes = {
   data: PropTypes.object.isRequired,
   pageContext: PropTypes.shape({
-    type: PropTypes.string,
-  }).isRequired,
+    type: PropTypes.string
+  }).isRequired
   // pageContext: PropTypes.shape({
   //   next: PropTypes.object,
   //   previous: PropTypes.object,
   // }),
-}
+};
 
 export const pageQuery = graphql`
   query($path: String) {
@@ -70,6 +73,6 @@ export const pageQuery = graphql`
       }
     }
   }
-`
+`;
 
-export default BlogPostTemplate
+export default BlogPostTemplate;

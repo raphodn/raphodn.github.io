@@ -1,29 +1,31 @@
-import React from 'react'
-import { graphql, Link } from 'gatsby'
+import React from "react";
+import { graphql, Link } from "gatsby";
 
-import SEO from '../../components/seo'
-import Layout from '../../components/layout'
+import SEO from "../../components/seo";
+import Layout from "../../components/layout";
 
 const Sandbox = ({ data }) => {
-  const sandboxChildren = data.sitemapJson.sitemapGroups.find(g => g.name === 'Sandbox').links.filter(l => l.url !== '/sandbox')
+  const sandboxChildren = data.sitemapJson.sitemapGroups
+    .find(g => g.name === "Sandbox")
+    .links.filter(l => l.url !== "/sandbox");
 
   return (
     <>
       <SEO />
       <Layout>
         <h1>Sandbox</h1>
-        <p>
-          Tinkering with Gatsby, and testing other stuff.
-        </p>
+        <p>Tinkering with Gatsby, and testing other stuff.</p>
         <ul className="margin-top-0">
           {sandboxChildren.map((child, childIndex) => (
-            <li key={childIndex}><Link to={child.url}>{child.name}</Link></li>
+            <li key={childIndex}>
+              <Link to={child.url}>{child.name}</Link>
+            </li>
           ))}
         </ul>
       </Layout>
     </>
-  )
-}
+  );
+};
 
 export const query = graphql`
   query {
@@ -38,6 +40,6 @@ export const query = graphql`
       }
     }
   }
-`
+`;
 
-export default Sandbox
+export default Sandbox;

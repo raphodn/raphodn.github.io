@@ -1,15 +1,15 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import { Link } from 'gatsby'
+import React from "react";
+import PropTypes from "prop-types";
+import { Link } from "gatsby";
 
-import style from '../styles/footer.module.css'
+import style from "../styles/footer.module.css";
 
 const Footer = ({ copyrights }) => (
   <footer className={style.footer}>
     {copyrights ? (
       <div
         dangerouslySetInnerHTML={{
-          __html: copyrights,
+          __html: copyrights
         }}
       />
     ) : (
@@ -24,15 +24,15 @@ const Footer = ({ copyrights }) => (
           Theme by <a href="https://radoslawkoziel.pl">panr</a>
         </span> */}
         <span className={style.footerCopyrights}>
-          <Link to='/sitemap'>Sitemap</Link>
+          <Link to="/sitemap">Sitemap</Link>
         </span>
       </>
     )}
   </footer>
-)
+);
 
 Footer.propTypes = {
-  copyrights: PropTypes.string,
-}
+  copyrights: PropTypes.string
+};
 
-export default Footer
+export default Footer;

@@ -1,8 +1,8 @@
-import React from 'react'
-import { graphql, useStaticQuery } from 'gatsby'
+import React from "react";
+import { graphql, useStaticQuery } from "gatsby";
 
-import SEO from '../components/seo'
-import Layout from '../components/layout'
+import SEO from "../components/seo";
+import Layout from "../components/layout";
 // import images from '../images'
 
 // console.log(images)
@@ -31,8 +31,8 @@ export default () => {
         }
       }
     }
-  `)
-  
+  `);
+
   return (
     <>
       <SEO />
@@ -50,20 +50,40 @@ export default () => {
               {!experience.website ? null : (
                 <span>
                   <span className="padding-left-right-10">|</span>
-                  <a href={experience.website} target='_blank' rel='noopener noreferrer'>website</a>
+                  <a
+                    href={experience.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    website
+                  </a>
                 </span>
               )}
             </h2>
             <div dangerouslySetInnerHTML={{ __html: experience.tagLine }} />
-            <div dangerouslySetInnerHTML={{ __html: experience.descriptionCompany }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: experience.descriptionCompany
+              }}
+            />
             {experience.descriptionProjects?.map((project, projectIndex) => (
               <p className="padding-left-right-10">
-                <a href={project.url}><strong>{project.name}</strong></a>
-                <span dangerouslySetInnerHTML={{ __html: project.description}}></span>
+                <a href={project.url}>
+                  <strong>{project.name}</strong>
+                </a>
+                <span
+                  dangerouslySetInnerHTML={{ __html: project.description }}
+                ></span>
               </p>
             ))}
-            <div dangerouslySetInnerHTML={{ __html: experience.descriptionWork }} />
-            <div dangerouslySetInnerHTML={{ __html: experience.descriptionTechStack }} />
+            <div
+              dangerouslySetInnerHTML={{ __html: experience.descriptionWork }}
+            />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: experience.descriptionTechStack
+              }}
+            />
             <br />
           </section>
         ))}
@@ -78,5 +98,5 @@ export default () => {
         </p> */}
       </Layout>
     </>
-  )
-}
+  );
+};

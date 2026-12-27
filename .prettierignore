@@ -1,0 +1,6 @@
+# Build output
+.cache
+public
+
+# Data files
+src/data
