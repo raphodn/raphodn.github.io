@@ -7,6 +7,13 @@
       "name": "Ongoing",
       "links": [
         {
+          "name": "CinéPleinAir",
+          "url": "/projects/cinepleinair",
+          "date": "Jul 2026",
+          "description": "Trouver et partager les séances de cinéma en plein air près de chez soi.",
+          "backgroundImage": "url('/images/project-cinepleinair-backdrop.png')"
+        },
+        {
           "name": "Open Prices",
           "url": "/projects/openfoodfacts-prices",
           "date": "Oct 2023",
