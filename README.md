@@ -9,6 +9,7 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 
 
 - [Installation](#installation)
+- [Linting](#linting)
 - [Plugins](#plugins)
 - [Useful resources](#useful-resources)
 
@@ -47,6 +48,22 @@ Built with [Gatsby](https://www.gatsbyjs.org/), a static-site generator powered 
 5. Deploy to Github Pages
 
   Automatic: every push to `main` (e.g. a merged PR) builds and deploys the website, with the [Deploy workflow](.github/workflows/deploy.yml). It can also be run manually from the Actions tab.
+
+## Linting
+
+The code is formatted with [Prettier](https://prettier.io/) (default options) and checked with [ESLint](https://eslint.org/). Both run in the CI on every PR.
+
+```
+yarn format // format the code
+yarn format:check // check the formatting
+yarn lint // run ESLint
+```
+
+To also run them on the changed files at each commit, install [pre-commit](https://pre-commit.com/) (e.g. `uv tool install pre-commit`), then:
+
+```
+pre-commit install
+```
 
 ## Plugins
 
