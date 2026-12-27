@@ -51,6 +51,11 @@
   box-shadow: 0 15px 30px rgba(0, 0, 0, .1);
 }
 
+.breadcrumb {
+  font-weight: normal;
+  opacity: .5;
+}
+
 .meta {
   font-size: 1rem;
   /* margin-bottom: 30px; */
