@@ -1,5 +1,5 @@
 ---
-title: "Open Food Facts : prices"
+title: "Open Prices"
 date: "2023-10"
 path: "/projects/openfoodfacts-prices"
 parent: "projects"
@@ -16,11 +16,37 @@ Vous connaissez Open Food Facts ? C'est une base de données ouverte et collabor
 
 Mais avec l'inflation qui restreint les choix des consommateurs, comment s'assurer que le rapport qualité-prix est toujours au rendez-vous ? En stockant les prix des produits (et leur évolution dans le temps), les utilisateurs pourront faire des choix plus avisés, et reprendre la main face à certaines méthodes des industriels (guerre des prix, promotions, shrinkflation, baisse de la qualité).
 
-Une version beta est disponible : https://prices.openfoodfacts.org
+J'ai lancé le projet fin 2023, et j'en suis le principal mainteneur. Il est aujourd'hui en production : https://prices.openfoodfacts.org
+
+## L'IA pour accélérer la saisie
+
+Chaque prix est accompagné d'une preuve : une photo d'étiquettes en rayon, ou un ticket de caisse. Pour éviter de tout saisir à la main, les photos passent par plusieurs modèles :
+
+- détection des étiquettes de prix sur la photo, puis lecture de chaque étiquette (produit, prix, promotion...) pour pré-remplir les prix
+- extraction des tickets de caisse (magasin, date, articles), et masquage des informations personnelles
+
+## Les données
+
+Les données sont ouvertes (licence ODbL), et réutilisables :
+
+- via l'API
+- via des exports quotidiens (prix, preuves, lieux, produits)
+- via un dataset sur Hugging Face : https://huggingface.co/datasets/openfoodfacts/open-prices
+
+## Les défis
+
+Régulièrement, des défis thématiques sont organisés pour concentrer les contributions sur une catégorie de produits (par exemple la pâte à tartiner aux noisettes, début 2025).
 
 ## Le code
 
-https://github.com/openfoodfacts/open-prices
+- un backend en Python Django (Django REST Framework) : https://github.com/openfoodfacts/open-prices
+- un frontend en Vue.js 3 + Vuetify : https://github.com/openfoodfacts/open-prices-frontend
 
-- un frontend en Vue.js 3
-- un backend en Python FastAPI
+## Quelques stats
+
+Fin 2026, Open Prices c'est :
+
+- plus de 360 000 prix, dans 129 pays et 95 devises
+- plus de 140 000 preuves (photos d'étiquettes et de tickets de caisse)
+- près de 9 000 utilisateurs, dont plus de 4 000 ont ajouté au moins un prix
+- 19 défis
