@@ -15,6 +15,8 @@
     "build": "export SET NODE_OPTIONS=--openssl-legacy-provider GATSBY_TELEMETRY_DISABLED=1 && gatsby clean && gatsby build",
     "dev": "export SET NODE_OPTIONS=--openssl-legacy-provider && gatsby clean && gatsby develop",
     "format": "prettier --write \"*.js\" \"src/**/*.{js,css}\"",
+    "format:check": "prettier --check \"*.js\" \"src/**/*.{js,css}\"",
+    "lint": "eslint .",
     "test": "echo \"Write tests! -> https://gatsby.app/unit-testing\""
   },
   "dependencies": {

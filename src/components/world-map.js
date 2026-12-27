@@ -1,9 +1,9 @@
 import React from "react";
-import { useStaticQuery, graphql } from "gatsby";
+// import { useStaticQuery, graphql } from "gatsby";
 import { geoMercator, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 
-const WorldMap = ({ props }) => {
+const WorldMap = () => {
   const data = [];
   // const data = useStaticQuery(graphql`
   //   query {
@@ -17,11 +17,10 @@ const WorldMap = ({ props }) => {
 
   const worldData = feature(data, data.objects.countries).features;
 
-  const projection = () => {
-    return geoMercator()
+  const projection = () =>
+    geoMercator()
       .scale(100)
       .translate([800 / 2, 450 / 2]);
-  };
 
   return (
     <svg width={800} height={450} viewBox="0 0 800 450">
@@ -29,9 +28,9 @@ const WorldMap = ({ props }) => {
         {worldData.map((d, i) => (
           <path
             key={`path-${i}`}
-            d={geoPath().projection(this.projection())(d)}
+            d={geoPath().projection(projection())(d)}
             className="country"
-            fill={`rgba(38,50,56,${(1 / this.state.worldData.length) * i})`}
+            fill={`rgba(38,50,56,${(1 / worldData.length) * i})`}
             stroke="#FFFFFF"
             strokeWidth={0.5}
           />

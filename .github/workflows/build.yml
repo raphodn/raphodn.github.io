@@ -32,4 +32,6 @@ jobs:
           yarn install --frozen-lockfile ||
             (sleep 30 && yarn install --frozen-lockfile) ||
             (sleep 30 && yarn install --frozen-lockfile)
+      - run: yarn lint
+      - run: yarn format:check
       - run: yarn build
