@@ -50,19 +50,10 @@ const Post = ({
         />
       )}
 
-      {/* If html is not provided, the user is on the blog home page: show excerpt & read more link
+      {/* If html is not provided, the user is on the blog home page: show excerpt
             Else show html & tags at the bottom */}
       {!html ? (
-        <>
-          {excerpt ? (
-            <>
-              <p>{excerpt}</p>
-              {/* <Link to={path} className={style.readMore}>
-                  Read more →
-                </Link> */}
-            </>
-          ) : null}
-        </>
+        <>{excerpt ? <p>{excerpt}</p> : null}</>
       ) : (
         <>
           <br />
@@ -84,13 +75,6 @@ const Post = ({
                 </span>
               ))}
             </div>
-          ) : null}
-          {/* Back to parent */}
-          {/* {parent} */}
-          {parent ? (
-            <Link to={`/${parent}`} className={style.readMore}>
-              ← Back to {parent}
-            </Link>
           ) : null}
           {/* Navigation */}
           {/* <Navigation

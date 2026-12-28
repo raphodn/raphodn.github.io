@@ -1,5 +1,5 @@
 import React from "react";
-import { graphql } from "gatsby";
+import { graphql, Link } from "gatsby";
 
 import SEO from "../../components/seo";
 import Layout from "../../components/layout";
@@ -37,7 +37,13 @@ export default class QuotePage extends React.Component {
       <>
         <SEO />
         <Layout>
-          <h1>A Random Quote</h1>
+          <h1 className={stylePost.title}>
+            <span className={stylePost.breadcrumb}>
+              <Link to="/sandbox">Sandbox</Link>
+              &nbsp;/&nbsp;
+            </span>
+            A Random Quote
+          </h1>
 
           <br />
 
@@ -73,11 +79,6 @@ export default class QuotePage extends React.Component {
             </button>{" "}
             to get a new one!
           </p>
-
-          <br />
-          <a href="/sandbox" className={stylePost.readMore}>
-            ← Back to sandbox
-          </a>
         </Layout>
       </>
     );
