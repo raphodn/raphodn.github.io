@@ -196,12 +196,8 @@ th {
 
 ul,
 ol {
-  margin-left: 40px;
+  margin-left: 20px;
   padding: 0;
-
-  @media (--phone) {
-    margin-left: 20px;
-  }
 }
 
 ol ol {
