@@ -1,6 +1,3 @@
-const { GraphQLScalarType } = require("graphql");
-// const { FeatureCollection, Feature, MultiPolygon, Polygon } = require('graphql-geojson')
-
 const { paginate } = require("gatsby-awesome-pagination");
 const { forEach, uniq, filter, not, isNil, flatMap } = require("rambdax");
 const path = require("path");
@@ -161,26 +158,6 @@ exports.sourceNodes = ({ actions }) => {
 
 exports.createResolvers = ({ createResolvers }) => {
   createResolvers({
-    Coordinates: new GraphQLScalarType({
-      name: "Coordinates",
-      description: "A set of coordinates. x, y",
-      serialize: value => value,
-      parseValue: value => value,
-      parseLiteral: ast => ast.value
-    }),
-    ObjectType: new GraphQLScalarType({
-      name: "ObjectType",
-      description: "Arbitrary JSON value",
-      serialize: value => value,
-      parseValue: value => value,
-      parseLiteral: ast => ast.value
-    }),
-    GeoJSON: {
-      __resolveType: obj => obj.type
-    },
-    Geometry: {
-      __resolveType: obj => obj.type
-    },
     Frontmatter: {
       // Accept a single string or a list in the frontmatter, always return a list
       redirectFrom: {
