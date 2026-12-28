@@ -82,7 +82,7 @@ Gatsby plugins configured in `gatsby-config.js`, in order:
 | `gatsby-remark-prismjs` | Syntax highlighting of code blocks |
 | `gatsby-remark-twemoji-shortcut` | Renders `:emoji:` shortcuts as Twemoji images |
 | `gatsby-remark-external-links` | Opens external links in a new tab with `rel="nofollow noopener noreferrer"` |
-| `gatsby-transformer-json` / `gatsby-transformer-csv` | Expose the JSON and CSV files of `src/data` (skills, sitemap page, lists...) in GraphQL |
+| `gatsby-transformer-json` / `gatsby-transformer-csv` | Expose the JSON and CSV files of `src/data` (sitemap page, projects, quotes...) in GraphQL |
 | `gatsby-plugin-manifest` | Generates the web manifest and the favicons / app icons from `src/images/icon.png` |
 | `gatsby-plugin-sitemap` | Generates `public/sitemap.xml` at the end of the build, listing every page (served at https://raphodn.github.io/sitemap.xml) |
 | `gatsby-plugin-robots-txt` | Generates `public/robots.txt`, allowing all crawlers and pointing to the sitemap (served at https://raphodn.github.io/robots.txt) |
