@@ -4,13 +4,13 @@ flowchart TD
   C -->|"questions, changes"| B
   C -->|/go-code| D["🤖 create a worktree + branch"]
   D --> E["🤖 code, test, commit"]
-  E --> F["🤖 remove the worktree"]
-  F --> G["🧑 git switch, review the diff in Zed"]
+  E --> G["🧑 git switch --detach, review the diff in Zed"]
   G --> H{"🧑 happy?"}
-  H -->|feedback| I["🤖 recreate the worktree on the branch"] --> E
+  H -->|feedback| E
   H -->|/go-push| J["🤖 push, open the stacked PRs"]
+  J --> K["🤖 remove the worktree"]
 
   classDef me fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
   classDef session fill:#ffedd5,stroke:#ea580c,color:#7c2d12
   class A,C,G,H me
-  class B,D,E,F,I,J session
+  class B,D,E,J,K session
