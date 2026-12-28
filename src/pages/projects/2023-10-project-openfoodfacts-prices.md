@@ -25,6 +25,14 @@ Chaque prix est accompagné d'une preuve : une photo d'étiquettes en rayon, ou 
 - détection des étiquettes de prix sur la photo, puis lecture de chaque étiquette (produit, prix, promotion...) pour pré-remplir les prix
 - extraction des tickets de caisse (magasin, date, articles), et masquage des informations personnelles
 
+## La gamification
+
+Pour encourager et récompenser les contributions, plusieurs mécanismes :
+
+- des défis, pour concentrer les contributions sur une période et une catégorie de produits (par exemple la pâte à tartiner aux noisettes, début 2025)
+- des badges, pour récompenser les contributeurs qui atteignent un palier (par exemple 10 tickets de caisse ajoutés)
+- des classements, général et par défi
+
 ## Les données
 
 Les données sont ouvertes (licence ODbL), et réutilisables :
@@ -32,10 +40,6 @@ Les données sont ouvertes (licence ODbL), et réutilisables :
 - via l'API
 - via des exports quotidiens (prix, preuves, lieux, produits)
 - via un dataset sur Hugging Face : https://huggingface.co/datasets/openfoodfacts/open-prices
-
-## Les défis
-
-Régulièrement, des défis thématiques sont organisés pour concentrer les contributions sur une catégorie de produits (par exemple la pâte à tartiner aux noisettes, début 2025).
 
 ## Le code
 
@@ -49,4 +53,4 @@ Fin 2026, Open Prices c'est :
 - plus de 360 000 prix, dans 129 pays et 95 devises
 - plus de 140 000 preuves (photos d'étiquettes et de tickets de caisse)
 - près de 9 000 utilisateurs, dont plus de 4 000 ont ajouté au moins un prix
-- 19 défis
+- 19 défis et 19 badges
