@@ -46,6 +46,13 @@ Les données sont ouvertes (licence ODbL), et réutilisables :
 - un backend en Python Django (Django REST Framework) : https://github.com/openfoodfacts/open-prices
 - un frontend en Vue.js 3 + Vuetify : https://github.com/openfoodfacts/open-prices-frontend
 
+## La gouvernance
+
+- une réunion hebdomadaire ouverte à tous (le jeudi, en visio), avec un ordre du jour et des notes partagés
+- une documentation : https://openfoodfacts.github.io/open-prices (installation, API, données, IA, modération...)
+- un projet hébergé par l'association Open Food Facts depuis son lancement (serveurs, coûts du cloud, animation de la communauté)
+- en 2025-2026, un financement de [NLnet](https://nlnet.nl/project/OpenPrices/) (fonds NGI Zero Commons, avec le soutien de la Commission européenne), pour travailler sur 3 axes : des outils d'IA pour extraire les prix et les codes-barres des photos, des outils de modération, et la gamification
+
 ## Quelques stats
 
 Fin 2026, Open Prices c'est :
