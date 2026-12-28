@@ -39,11 +39,6 @@ Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneur
 
 Reading & Learning, Football, Hiking & trail running, Cycling, Piano, Snowboard, Sailing, Backpacking, Tinkering, Stargazing
 
-## Elsewhere Online
-
-- [LinkedIn](https://www.linkedin.com/in/raphaelodini/)
-- [GitHub](https://github.com/raphodn) (@raphodn)
-
 ## Contact
 
 You can reach out to me via email (firstname <i class="smaller">dot</i> lastname <i class="smaller">at</i> protonmail <i class="smaller">dot</i> com).

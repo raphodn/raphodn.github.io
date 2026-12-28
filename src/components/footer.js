@@ -24,6 +24,24 @@ const Footer = ({ copyrights }) => (
           Theme by <a href="https://radoslawkoziel.pl">panr</a>
         </span> */}
         <span className={style.footerCopyrights}>
+          <a
+            href="https://www.linkedin.com/in/raphaelodini/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </span>
+        <span className={style.footerCopyrights}>
+          <a
+            href="https://github.com/raphodn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </span>
+        <span className={style.footerCopyrights}>
           <Link to="/sitemap">Sitemap</Link>
         </span>
       </>
