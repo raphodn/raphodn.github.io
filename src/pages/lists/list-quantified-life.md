@@ -7,7 +7,7 @@ excerpt: ""
 published: true
 ---
 
-The websites and services I use to track some aspects of my life. It helps to keep tabs on habits and spendings.
+The websites and services I use to track some aspects of my life. I don't take it very seriously: it's mostly a co-benefit of using open tools, which let me easily share & export this data. Keeping track over the years also shows how things evolve, see [Years in Numbers](/lists/years-in-numbers).
 
 _Legend: :book: open source, :fr: french, :eu: european_
 
