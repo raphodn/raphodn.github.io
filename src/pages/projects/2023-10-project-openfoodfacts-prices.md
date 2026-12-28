@@ -8,6 +8,8 @@ excerpt: ""
 published: true
 ---
 
+👉 **[prices.openfoodfacts.org](https://prices.openfoodfacts.org)**
+
 ## Le projet
 
 Vous connaissez Open Food Facts ? C'est une base de données ouverte et collaborative pour les produits alimentaires. Il suffit de scanner le code barre pour obtenir plein d'informations sur le produit en rayon : ses ingrédients (et allergènes), son nutriscore, son type d'emballage...
@@ -16,7 +18,7 @@ Vous connaissez Open Food Facts ? C'est une base de données ouverte et collabor
 
 Mais avec l'inflation qui restreint les choix des consommateurs, comment s'assurer que le rapport qualité-prix est toujours au rendez-vous ? En stockant les prix des produits (et leur évolution dans le temps), les utilisateurs pourront faire des choix plus avisés, et reprendre la main face à certaines méthodes des industriels (guerre des prix, promotions, shrinkflation, baisse de la qualité).
 
-J'ai lancé le projet fin 2023, et j'en suis le principal mainteneur. Il est aujourd'hui en production : https://prices.openfoodfacts.org
+J'ai lancé le projet fin 2023, et j'en suis le principal mainteneur. Il est aujourd'hui en production.
 
 ## L'IA pour accélérer la saisie
 
@@ -39,19 +41,20 @@ Les données sont ouvertes (licence ODbL), et réutilisables :
 
 - via l'API
 - via des exports quotidiens (prix, preuves, lieux, produits)
-- via un dataset sur Hugging Face : https://huggingface.co/datasets/openfoodfacts/open-prices
+- via un [dataset sur Hugging Face](https://huggingface.co/datasets/openfoodfacts/open-prices)
 
 ## Le code
 
-- un backend en Python Django (Django REST Framework) : https://github.com/openfoodfacts/open-prices
-- un frontend en Vue.js 3 + Vuetify : https://github.com/openfoodfacts/open-prices-frontend
+- un [backend](https://github.com/openfoodfacts/open-prices) en Python Django (Django REST Framework)
+- un [frontend](https://github.com/openfoodfacts/open-prices-frontend) en Vue.js 3 + Vuetify
 
 ## La gouvernance
 
 - une réunion hebdomadaire ouverte à tous (le jeudi, en visio), avec un ordre du jour et des notes partagés
-- une documentation : https://openfoodfacts.github.io/open-prices (installation, API, données, IA, modération...)
+- une [documentation](https://openfoodfacts.github.io/open-prices) (installation, API, données, IA, modération...)
 - un projet hébergé par l'association Open Food Facts depuis son lancement (serveurs, coûts du cloud, animation de la communauté)
 - en 2025-2026, un financement de [NLnet](https://nlnet.nl/project/OpenPrices/) (fonds NGI Zero Commons, avec le soutien de la Commission européenne), pour travailler sur 3 axes : des outils d'IA pour extraire les prix et les codes-barres des photos, des outils de modération, et la gamification
+- des présentations en conférence : [State of the Map 2026](https://peertube.openstreetmap.fr/videos/watch/652f8625-39d3-4e70-9764-9a4166bc77e8?start=1m4s), [FOSDEM 2026](https://archive.fosdem.org/2026/schedule/event/CNPVJL-lightning_lightning_talks_1/), [Open Source Experience 2025](https://youtu.be/4F7PggkrTlw), [OW2'con 2025](https://youtu.be/eDCR7mo9Adw) ([liste complète](https://openfoodfacts.github.io/open-prices/community/presentations/))
 
 ## Quelques stats
 
