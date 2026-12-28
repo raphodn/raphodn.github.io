@@ -10,6 +10,8 @@ published: true
 
 A year ago, I wrote all my code myself. A lot has changed since: these days, AI agents write most of my production code, several at once. Here's how I keep them in check.
 
+_Updated in December 2026: sessions now keep their worktree until `/go-push`, and I review with `git switch --detach`._
+
 ## The context
 
 Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), a public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time.
@@ -52,27 +54,28 @@ And the loop, for each session:
 1. **Plan**: the session explores the code (read-only), presents a plan (PRs, files touched, approach, open questions), then stops and waits for `/go-code`.
 2. **Worktree**: it creates its own worktree in `.claude/worktrees/<name>/`.
 3. **Branch**: it branches off the base branch (`staging` on ma cantine), with a name prefixed `raphodn/`.
-4. **Commit**: it codes, commits locally, then removes its worktree (the branch stays).
+4. **Commit**: it codes and commits locally. The worktree stays, ready for my feedback.
 5. **Review**: it ends its report with the command to run, in its own block so I can copy it in one click. I run it myself in the main checkout and review the diff in Zed.
-6. **Push**: nothing is pushed before I run `/go-push`.
+6. **Push**: nothing is pushed before I run `/go-push`. Once it's done, the session removes its worktree (the branch stays).
 
-![The loop: I start a session, it presents a plan, I check it until /go-code, it creates a worktree and branch, codes and commits, removes the worktree, I git switch and review, then either /go-push or feedback, which recreates the worktree for new commits](../images/blog-claude-code-zed-loop.png)
+![The loop: I start a session, it presents a plan, I check it until /go-code, it creates a worktree and branch, codes and commits, I git switch --detach and review, then either feedback, which leads to new commits, or /go-push, after which it removes the worktree](../images/blog-claude-code-zed-loop.png)
 
 In practice, steps 2, 3 and 4 are just:
 
 ```bash
 git worktree add -b raphodn/new-filter .claude/worktrees/new-filter origin/staging
 # ... code, test, commit ...
-git worktree remove .claude/worktrees/new-filter
 ```
 
 And step 5, on my side:
 
 ```bash
-git switch raphodn/new-filter
+git switch --detach raphodn/new-filter
 ```
 
-When I have feedback, I give it to the session: it applies it in new commits on top, and I review again. The worktrees are only for the sessions: I never open them. There's one place to review, and it's the main checkout.
+When I have feedback, I give it to the session: it applies it in new commits on top, and I run the same command to review again. After the push, it cleans up with `git worktree remove .claude/worktrees/new-filter`.
+
+The worktrees are only for the sessions: I never open them. There's one place to review, and it's the main checkout.
 
 ![Zed: commit history and diff in the main checkout on the left, a Claude Code session in the Agent Panel on the right, ending with the git switch command and my go push](../images/blog-claude-code-zed.png)
 
@@ -117,13 +120,16 @@ On ma-cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for
 
 ### "already used by worktree"
 
-Git refuses to check out a branch in two places at once. If the session's worktree still exists, my `git switch` in the main checkout fails with _already used by worktree_. Hence the rule: remove the worktree right after committing, before reporting back.
+Git refuses to check out a branch in two places at once. While the session's worktree exists, a plain `git switch` in the main checkout fails with _already used by worktree_. And the other way round, a session can't create a worktree on the branch I'm currently reviewing.
 
-It also works the other way round: a session can't create a worktree on the branch I'm currently reviewing (_already checked out_). For a small tweak, I make it myself in the main checkout. Otherwise, I commit my changes, switch to another branch, and let the session take over.
+I first had the sessions remove their worktree right after each commit, and recreate it for every bit of feedback. `--detach` is simpler: I get the same files at the same commit, but the branch itself stays free. Two things to know:
 
-### Touching a branch that's already committed
+- a detached checkout doesn't follow the branch: after new commits, I run the command again
+- I don't commit from there, as the commit wouldn't be on any branch. For a small tweak, I ask the session
 
-The session recreates a worktree on the existing branch (no `-b` this time), commits, and removes it again:
+### Touching a branch that's already pushed
+
+The worktree is gone by then, so the session recreates one on the existing branch (no `-b` this time):
 
 ```bash
 git worktree add .claude/worktrees/new-filter raphodn/new-filter
