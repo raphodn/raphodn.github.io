@@ -31,10 +31,12 @@ See [Projects](/projects) for the full list.
 
 ## Passions
 
-**Fields I care about**\
+### Fields I care about
+
 Cartography, Digital commons, Privacy, Knowledge Management, Social entrepreneurship, Education & Civic tech, Decentralization, Data journalism & visualization, Zero waste, Sustainability & Resilience, Future of food, Maker culture & Low tech, Urbanism & Urbex, Creative code, Contemporary art with a touch of data
 
-**A subset of activities I enjoy doing**\
+### A subset of activities I enjoy doing
+
 Reading & Learning, Football, Hiking & trail running, Cycling, Piano, Snowboard, Sailing, Backpacking, Tinkering, Stargazing
 
 ## Elsewhere Online
