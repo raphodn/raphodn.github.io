@@ -52,6 +52,7 @@ Les données sont ouvertes (licence ODbL), et réutilisables :
 - une documentation : https://openfoodfacts.github.io/open-prices (installation, API, données, IA, modération...)
 - un projet hébergé par l'association Open Food Facts depuis son lancement (serveurs, coûts du cloud, animation de la communauté)
 - en 2025-2026, un financement de [NLnet](https://nlnet.nl/project/OpenPrices/) (fonds NGI Zero Commons, avec le soutien de la Commission européenne), pour travailler sur 3 axes : des outils d'IA pour extraire les prix et les codes-barres des photos, des outils de modération, et la gamification
+- des présentations en conférence : [State of the Map 2026](https://peertube.openstreetmap.fr/videos/watch/652f8625-39d3-4e70-9764-9a4166bc77e8?start=1m4s), [FOSDEM 2026](https://archive.fosdem.org/2026/schedule/event/CNPVJL-lightning_lightning_talks_1/), [Open Source Experience 2025](https://youtu.be/4F7PggkrTlw), [OW2'con 2025](https://youtu.be/eDCR7mo9Adw) ([liste complète](https://openfoodfacts.github.io/open-prices/community/presentations/))
 
 ## Quelques stats
 
