@@ -1,6 +1,7 @@
 ---
 title: "Work experiences"
 path: "/work"
+redirectFrom: "/skills"
 excerpt: "The companies and products I've worked on as a full-stack developer, in France and Singapore."
 published: true
 ---
