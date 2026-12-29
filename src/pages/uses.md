@@ -26,7 +26,7 @@ _Legend: :book: open source, :fr: french, :eu: european_
 ## Coding
 
 - **Editor**: [Zed](https://zed.dev/) :book:, since November 2026 (VS Code before that), with the Ayu Dark theme
-- **AI**: Claude Code, in Zed's Agent Panel. I wrote about [how I run several sessions in parallel](/blog/2026/11/30/claude-code-zed-parallel-sessions). OpenRouter for trying other models
+- **AI**: Claude Code & Mistral Vibe, in Zed's Agent Panel. I wrote about [how I run several sessions in parallel](/blog/2026/11/30/claude-code-zed-parallel-sessions). OpenRouter for trying other models
 - **Python**: uv :book:, pyenv :book:. Mostly Django
 - **JavaScript**: nvm :book:, yarn :book:. Mostly Vue
 - **Database**: PostgreSQL :book:
