@@ -8,7 +8,11 @@ published: true
 
 A list of friends' websites.
 
-- [Charline Laporte](https://charline-laporte.fr/)
-- [Raphaël B.](https://raphaelb.net/)
+- [aallrd.io](https://aallrd.io/)
 - [bourreau.dev](https://bourreau.dev/)
-- [Leon Handreke](https://ndreke.de/)
+- [charline-laporte.fr](https://charline-laporte.fr/)
+- [kont.me](https://kont.me/)
+- [ndreke.de](https://ndreke.de/)
+- [raphaelb.net](https://raphaelb.net/)
+- [sebastienreuiller.fr](https://sebastienreuiller.fr/)
+- [udez.fr](https://www.udez.fr/)
