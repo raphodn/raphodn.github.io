@@ -151,7 +151,7 @@ For a PR that changes the UI, reviewers want before/after screenshots. I used to
 ## Links
 
 - [Zed: Agent Panel](https://zed.dev/docs/ai/agent-panel) and [external agents](https://zed.dev/docs/ai/external-agents)
-- [Claude Code docs](https://code.claude.com/docs/en/overview)
 - [git worktree](https://git-scm.com/docs/git-worktree)
 - [gh stack](https://github.com/github/gh-stack)
-- [Mistral](https://mistral.ai) for what I hope will be my next colleague in 2027 :)
+- [Shift left: steer AI before the code exists - Adrien Fallou, GitGuardian](https://adrienfallou.com/en/articles/shift-left-sequencing/)
+- [Software Engineering Is Becoming Factory Engineering - Zach Lloyd, Warp](https://youtu.be/tUPPVhBBcoM)
