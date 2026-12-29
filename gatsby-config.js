@@ -7,7 +7,7 @@ const postCSSMixins = require("postcss-mixins");
 
 module.exports = {
   siteMetadata: {
-    siteUrl: `https://raphodn.github.io`,
+    siteUrl: `https://raphael.odini.org`,
     title: `Raphael Odini · open-source web developer`,
     description: `A space to share things I care about, projects and notes. Also my resume :)`,
     copyrights: "",
@@ -163,8 +163,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-robots-txt`,
       options: {
-        host: `https://raphodn.github.io`,
-        sitemap: `https://raphodn.github.io/sitemap.xml`,
+        host: `https://raphael.odini.org`,
+        sitemap: `https://raphael.odini.org/sitemap.xml`,
         policy: [{ userAgent: `*`, allow: `/` }]
       }
     },
