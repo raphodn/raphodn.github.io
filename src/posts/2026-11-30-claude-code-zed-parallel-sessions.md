@@ -35,7 +35,7 @@ Claude Code runs in Zed's Agent Panel, usually 2 or 3 sessions at once, each on 
 - I review in **the main checkout**, open in Zed
 - nothing gets coded or pushed **without my go-ahead**
 
-The rules live in my global `~/.claude/CLAUDE.md` and two skills, so they apply to every project.
+The rules live in my global `~/.agents/AGENTS.md` and a few skills, shared by all my coding agents, so they apply to every project.
 
 ## The loop in 6 steps
 
@@ -101,7 +101,7 @@ Why a command, and not just "ok"? Because in a conversation, lots of things soun
 
 And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the French administration :)
 
-I started with plain keywords typed in the chat (`go code`, `go push`), then turned them into [skills](https://code.claude.com/docs/en/skills). Two reasons:
+I started with plain keywords typed in the chat (`go code`, `go push`), then turned them into [skills](https://agentskills.io) that all my agents share. Two reasons:
 
 - with `disable-model-invocation: true`, only I can run them: a session can't decide on its own that it got the go
 - the procedure (worktree, commit rules, PR description, stack) lives in the skill and is only loaded when needed, so my `CLAUDE.md` stays short
