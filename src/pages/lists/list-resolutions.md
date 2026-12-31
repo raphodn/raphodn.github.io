@@ -28,6 +28,6 @@ Some stuff I want to do/dedicate more time on:
 - 1 project a month ?
 - less scrolling, more gardening
 - run more to improve my stamina
-- prepare 2020 :wink:
+- prepare 2020 😉
 
 _Last updated: January 2020_

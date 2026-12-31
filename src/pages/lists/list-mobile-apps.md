@@ -9,34 +9,34 @@ published: true
 
 An ongoing list of my favorite (Android) apps, by category.
 
-_Legend: :book: open source, :fr: french, :eu: european_
+_Legend: 📖 open source, 🇫🇷 french, 🇪🇺 european_
 
 ## Note taking
 
-- Simplenote :book: (for quick on-the-fly note taking)
+- Simplenote 📖 (for quick on-the-fly note taking)
 
 ## News, Podcasts, Content
 
 - Substack (newsletters and articles)
-- Podcast Addict :fr: / _related: [List: Favorite Podcasts](/lists/podcasts)_
-- NewPipe :book::eu: (YouTube client)
-- Deezer :fr: (music)
+- Podcast Addict 🇫🇷 / _related: [List: Favorite Podcasts](/lists/podcasts)_
+- NewPipe 📖🇪🇺 (YouTube client)
+- Deezer 🇫🇷 (music)
 
 ## Food
 
-- OpenFoodFacts :book::fr: (contribute to the open food database)
+- OpenFoodFacts 📖🇫🇷 (contribute to the open food database)
 - HappyCow (find vegetarian-friendly restaurants)
 
 ## Mobility, Travel
 
 - Citymapper (multi-city transport app)
-- Organic Maps :book::eu: (offline OpenStreetMap data, great when travelling) / [link](https://organicmaps.app/)
-- meteoblue :eu: (weather forecasts) / [link](https://www.meteoblue.com/)
+- Organic Maps 📖🇪🇺 (offline OpenStreetMap data, great when travelling) / [link](https://organicmaps.app/)
+- meteoblue 🇪🇺 (weather forecasts) / [link](https://www.meteoblue.com/)
 
 ## Health, Sports
 
 - Strava (track running & cycling activities)
-- Komoot :eu: (plan routes)
+- Komoot 🇪🇺 (plan routes)
 
 ## Coding
 
@@ -44,14 +44,14 @@ _Legend: :book: open source, :fr: french, :eu: european_
 
 ## Other
 
-- F-Droid :book: (app store for open source apps) / [link](https://f-droid.org/)
-- Signal :book: (chat)
-- Brave (or Firefox :book:) (browser)
-- AdAway :book: (ad blocker, need root)
-- SpamBlocker :book: (block spam calls) / [link](https://github.com/aj3423/SpamBlocker)
-- Binary Eye :book::eu: (QR code & barcode scanner)
-- Catima :book::eu: (loyalty cards wallet) / [link](https://catima.app/)
-- Cfait :book::fr: (simple to-do list)
+- F-Droid 📖 (app store for open source apps) / [link](https://f-droid.org/)
+- Signal 📖 (chat)
+- Brave (or Firefox 📖) (browser)
+- AdAway 📖 (ad blocker, need root)
+- SpamBlocker 📖 (block spam calls) / [link](https://github.com/aj3423/SpamBlocker)
+- Binary Eye 📖🇪🇺 (QR code & barcode scanner)
+- Catima 📖🇪🇺 (loyalty cards wallet) / [link](https://catima.app/)
+- Cfait 📖🇫🇷 (simple to-do list)
 
 <br>
 <hr>
