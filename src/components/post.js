@@ -16,6 +16,7 @@ import style from "../styles/post.module.css";
 const Post = ({
   title,
   date,
+  wordCount,
   path,
   parent,
   coverImage,
@@ -41,6 +42,9 @@ const Post = ({
       </h1>
       <div className={style.meta}>
         {!date || date === "Invalid date" ? "" : date}
+        {wordCount
+          ? ` · ${wordCount} ${wordCount === 1 ? "word" : "words"}`
+          : ""}
       </div>
 
       {coverImage && (
@@ -92,6 +96,7 @@ const Post = ({
 Post.propTypes = {
   title: PropTypes.string,
   date: PropTypes.string,
+  wordCount: PropTypes.number,
   path: PropTypes.string,
   parent: PropTypes.string,
   coverImage: PropTypes.object,

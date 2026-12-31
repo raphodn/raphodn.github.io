@@ -26,6 +26,11 @@ const BlogPostTemplate = ({ data, pageContext }) => (
       coverImage={data.markdownRemark.frontmatter.coverImage}
       html={data.markdownRemark.html}
       tags={data.markdownRemark.frontmatter.tags}
+      wordCount={
+        pageContext.type === "posts"
+          ? data.markdownRemark.wordCount.words
+          : null
+      }
       // previousPost={pageContext.previous}
       // nextPost={pageContext.next}
     />
