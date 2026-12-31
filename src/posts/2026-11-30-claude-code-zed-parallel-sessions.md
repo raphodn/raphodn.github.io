@@ -122,6 +122,15 @@ git worktree add .claude/worktrees/new-filter raphodn/new-filter
 
 The session takes the "before" screenshot on the base branch and the "after" one on its branch (a headless Chrome can do `--screenshot=after.png <url>`), checks them itself, and attaches them on `/go-push` with `gh pr create --attach ./after.png`.
 
+## Room for improvement
+
+- **A more agent-first tool.** Zed is still an editor first, with agents on the side. I keep switching back and forth between Zed and GitHub (PRs, CI, reviews), so ideally I'd find a tool built around agents, with seamless GitHub integration.
+- **Connecting the issues and plans to the agents.** Tasks live on GitHub for some projects and in Notion for others, and I still have to copy text over sometimes. The agents should be able to read the task, and update it, directly.
+- **More automation.** I still start every session by hand, and review every diff myself.
+  - a session that picks up an issue on its own, in its own worktree
+  - an automatic review pass before pushing, so I only look at diffs that have already passed a first check. Probably a `/go-code-and-review` skill one day, for the tasks where I want that review
+- **Always-on agents.** Today my sessions live on my laptop, and stop when I close it. I'd like to explore agents that keep running on my VPS, with Hermes, and that I can reach from anywhere.
+
 ## Links
 
 - [Zed: Agent Panel](https://zed.dev/docs/ai/agent-panel) and [external agents](https://zed.dev/docs/ai/external-agents)
