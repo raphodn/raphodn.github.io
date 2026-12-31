@@ -9,7 +9,7 @@ tags: ["goodreads", "2019"]
 published: true
 ---
 
-[Goodreads](https://www.goodreads.com/) is a website that helps you track and share the books your read. It's a great platform, easily on my Top-10-websites list :sparkles:
+[Goodreads](https://www.goodreads.com/) is a website that helps you track and share the books your read. It's a great platform, easily on my Top-10-websites list ✨
 
 Many of the books are - I believe - added automatically from Amazon (it was bought by Amazon in 2013), but users can also add missing books, as well as edit current ones. You need to be a regular user and request for a librarian status.
 
@@ -19,7 +19,7 @@ Anyways, after having added dozens of book, I considered ways to automate this p
 
 ## Goodreads API
 
-Goodreads' API (docs [here](https://www.goodreads.com/api)) is great and very thorough, covering most of the possible interactions a user can have with the website... except creating a book :sweat_smile:
+Goodreads' API (docs [here](https://www.goodreads.com/api)) is great and very thorough, covering most of the possible interactions a user can have with the website... except creating a book 😅
 
 So we'll have to find another way to upload the book data.
 
@@ -92,7 +92,7 @@ Everything is set, you can now piece everything together and easily add missing 
 
 This process does help gain some precious seconds, but as you can see it is still far from perfect. A nice API on both sides would have been much much nicer, and some fields don't seem to be retrieved from the `fetch()` query (ex: 'page count' field), probably due to how Kobo's website loads. Altogether an interesting (but slighlty disappointing) weekend project :)
 
-I also check the form before submitting, so this is not a batch/dirty process. I take great care to have correct data in Goodreads, and also sometimes purchase books on Kobo (if they come without DRM :grin:).
+I also check the form before submitting, so this is not a batch/dirty process. I take great care to have correct data in Goodreads, and also sometimes purchase books on Kobo (if they come without DRM 😁).
 
 Improvements needed for v2:
 - retrieve the page count from Kobo

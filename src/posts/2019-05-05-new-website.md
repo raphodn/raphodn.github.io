@@ -17,4 +17,4 @@ You can still view my previous website <a href="http://www.raphaelodini.com/" ta
 
 The nitty-gritty details of this new website are detailed [here](/colophon).
 
-:gift_heart:
+💝

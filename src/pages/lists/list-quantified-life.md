@@ -9,17 +9,17 @@ published: true
 
 The websites and services I use to track some aspects of my life. I don't take it very seriously: it's mostly a co-benefit of using open tools, which let me easily share & export this data. Keeping track over the years also shows how things evolve, see [Years in Numbers](/lists/years-in-numbers).
 
-_Legend: :book: open source, :fr: french, :eu: european_
+_Legend: 📖 open source, 🇫🇷 french, 🇪🇺 european_
 
 ## News, Podcasts, Content
 
-- Last.fm and ListenBrainz :book: (music, in parallel)
-- Goodreads (books), and Inventaire.io :book::fr: (the paper books I own)
+- Last.fm and ListenBrainz 📖 (music, in parallel)
+- Goodreads (books), and Inventaire.io 📖🇫🇷 (the paper books I own)
 - Letterboxd (movies, documentaries)
 - Trakt.tv (tv shows)
-- Podcast Addict :fr: (podcasts)
+- Podcast Addict 🇫🇷 (podcasts)
 
-Other apps that make it easy to download your history: NewPipe :book::eu:
+Other apps that make it easy to download your history: NewPipe 📖🇪🇺
 
 ## Notes
 
@@ -27,7 +27,7 @@ Other apps that make it easy to download your history: NewPipe :book::eu:
 
 ## Food
 
-- Open Prices :book::fr: (prices of the products I buy, an Open Food Facts project) / [link](https://prices.openfoodfacts.org/)
+- Open Prices 📖🇫🇷 (prices of the products I buy, an Open Food Facts project) / [link](https://prices.openfoodfacts.org/)
 
 ## Health, Sports
 
@@ -54,8 +54,8 @@ Services I used to track with, but that have since shut down or that I stopped u
 - Vivino (wine)
 - Untappd (beer)
 - Trakt.tv for movies → replaced by Letterboxd
-- My Expenses :book: (expenses)
-- Loop Habit Tracker :book: (habits)
+- My Expenses 📖 (expenses)
+- Loop Habit Tracker 📖 (habits)
 - RescueTime (time spent online)
 - Tomorrow (carbon footprint of daily actions, the app was dropped when the company became Electricity Maps)
 

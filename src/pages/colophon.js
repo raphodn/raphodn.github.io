@@ -48,17 +48,7 @@ export default () => (
             here
           </a>
         </i>
-        . I use{" "}
-        <i>
-          <a
-            href="https://www.gatsbyjs.org/packages/gatsby-remark-twemoji-shortcut/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            twemoji
-          </a>
-        </i>{" "}
-        to insert emojis in my text. The font is{" "}
+        . The font is{" "}
         <i>
           <a
             href="https://rsms.me/inter/"

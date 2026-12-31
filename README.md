@@ -80,7 +80,6 @@ Gatsby plugins configured in `gatsby-config.js`, in order:
 | `gatsby-remark-embed-video` | Embeds YouTube / Vimeo videos from a link in markdown |
 | `gatsby-remark-images` | Processes the images referenced in markdown (responsive, lazy-loaded) |
 | `gatsby-remark-prismjs` | Syntax highlighting of code blocks |
-| `gatsby-remark-twemoji-shortcut` | Renders `:emoji:` shortcuts as Twemoji images |
 | `gatsby-remark-external-links` | Opens external links in a new tab with `rel="nofollow noopener noreferrer"` |
 | `gatsby-transformer-json` / `gatsby-transformer-csv` | Expose the JSON and CSV files of `src/data` (sitemap page, projects, quotes...) in GraphQL |
 | `gatsby-plugin-manifest` | Generates the web manifest and the favicons / app icons from `src/images/icon.png` |
