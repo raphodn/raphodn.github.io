@@ -86,76 +86,41 @@ The worktrees are only for the sessions: I never open them. There's one place to
 
 ![Zed: commit history and a commit diff in the main checkout on the left, a Claude Code session running /summary in the Agent Panel, and my list of threads on the right](../images/blog-claude-code-zed.png)
 
-## The golden rule
+## Rules and gotchas
 
-**A session never runs `git switch` or `git checkout` in the main checkout. Only I change its branch.**
+### Only I change the main checkout's branch
 
-Several sessions run in parallel, and I'm in Zed: the main checkout is shared by everyone. If a session changes its branch, the files change under everyone's feet:
+Several sessions run in parallel, and the main checkout is shared. If a session ran `git switch` there, another session would end up on the wrong branch, my Zed would suddenly show different code, and uncommitted changes could land on the wrong branch. So sessions only work in their worktrees, and I decide what the main checkout shows.
 
-- another session edits or tests the wrong branch
-- my Zed suddenly shows different code
-- uncommitted changes block the switch, or end up on the wrong branch
+To review, I run `git switch --detach raphodn/<name>`: same files, but the branch stays free for the session's worktree (a plain `git switch` fails with _already used by worktree_). A detached checkout doesn't follow new commits, so I run it again after each one, and I don't commit from there.
 
-Hence the worktrees: each session gets its own folder and its own branch. The main checkout stays stable, and I decide what it shows.
+### Only the command counts
 
-Sessions work in their worktrees, I review in the main checkout, and nobody touches the other's folder.
+In a conversation, lots of things sound like a yes: "looks good, but what about X?" is a question, not a go. So two slash commands gate everything:
 
-## Only the command counts
+- `/go-code`: checking a 20-line plan is cheaper than reviewing a 300-line diff
+- `/go-push`: the CI is long, so I review locally first and push the whole stack at once
+- `/go-code-push`, for small tasks (a typo, a link, a dependency bump): I still check the plan, and the session stops before pushing if a test fails or the plan had to change
 
-Two slash commands gate everything: `/go-code` and `/go-push`.
+They're [skills](https://agentskills.io) shared by all my agents, with `disable-model-invocation: true` so only I can run them. The procedure lives in the skill, so my `AGENTS.md` stays short.
 
-Why a command, and not just "ok"? Because in a conversation, lots of things sound like a yes. "Looks good, but what about X?" is a question, not a green light. A question like "can't we already start the migration?" is me thinking out loud. Without a strict signal, an eager agent takes these as a go, and I end up reviewing a diff built on a plan I hadn't finished checking. With the command, a question gets an updated plan, and nothing else.
-
-And yes I speak English to my agents, even on French projects, helps me maintain my English while working for the French administration :)
-
-I started with plain keywords typed in the chat (`go code`, `go push`), then turned them into [skills](https://agentskills.io) that all my agents share. Two reasons:
-
-- with `disable-model-invocation: true`, only I can run them: a session can't decide on its own that it got the go
-- the procedure (worktree, commit rules, PR description, stack) lives in the skill and is only loaded when needed, so my `AGENTS.md` stays short
-
-`/go-code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
-
-`/go-push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
-
-For small tasks (a typo, a link, a dependency bump), I don't bother reviewing locally: `/go-code-push` does both in one go. I still check the plan first, and the session stops before pushing anyway if a test fails or the plan had to change. The review then happens on the PR.
-
-Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
-
-## Gotchas
+And yes, I speak English to my agents, even on French projects: it helps me keep my English up while working for the French administration :)
 
 ### Put the worktree inside the repo
 
-On ma-cantine, `manage.py` calls `load_dotenv()` without a path, so it looks for the `.env` file by walking up the folders. From `.claude/worktrees/<name>/`, it finds `ma-cantine/.env`. From a folder next to the repo, it finds nothing, and Django crashes at startup. Just make sure git ignores that folder: add `.claude/worktrees/` to the repo's `.gitignore`, or to `.git/info/exclude` if you'd rather not touch the project's files.
+On ma-cantine, `load_dotenv()` looks for the `.env` file by walking up the folders. From `.claude/worktrees/<name>/` it finds the repo's one; from a folder next to the repo, Django crashes at startup. Just add `.claude/worktrees/` to `.gitignore` (or `.git/info/exclude`).
 
-### "already used by worktree"
+### Small stacked PRs, new commits after review
 
-Git refuses to check out a branch in two places at once. While the session's worktree exists, a plain `git switch` in the main checkout fails with _already used by worktree_. And the other way round, a session can't create a worktree on the branch I'm currently reviewing.
-
-I first had the sessions remove their worktree right after each commit, and recreate it for every bit of feedback. `--detach` is simpler: I get the same files at the same commit, but the branch itself stays free. Two things to know:
-
-- a detached checkout doesn't follow the branch: after new commits, I run the command again
-- I don't commit from there, as the commit wouldn't be on any branch. For a small tweak, I ask the session
-
-### Touching a branch that's already pushed
-
-The worktree is gone by then, so the session recreates one on the existing branch (no `-b` this time):
+One PR per step, created with [gh stack](https://github.com/github/gh-stack). Once a PR is pushed, feedback goes in new commits on top, so reviewers see what changed, and the next branches of the stack get rebased. If the worktree is already gone, the session recreates it on the existing branch (no `-b`):
 
 ```bash
 git worktree add .claude/worktrees/new-filter raphodn/new-filter
 ```
 
-### New commits, not amend
-
-Once a PR is pushed, changes go in new commits on top, rarely amend or force-push: reviewers need to see what changed since their last review. If the PR is in the middle of a stack, the session rebases the next branches onto it.
-
 ### Screenshots for frontend changes
 
-For a PR that changes the UI, reviewers want before/after screenshots. I used to take them myself, now the session does it:
-
-- it runs the app from a worktree: the backend can reuse the main checkout's virtualenv, but `node_modules` and the frontend build have to be redone
-- it takes the "before" screenshot on the base branch, and the "after" one on its branch. No need for a full browser setup: a headless Chrome (the one Playwright downloads, for example) can do `--screenshot=after.png <url>`
-- it checks the images itself before using them
-- on `/go-push`, it attaches them to the PR. Recent versions of `gh` upload images: `gh pr create --attach ./after.png`, and `![after](./after.png)` references in the body are rewritten to the uploaded URL
+The session takes the "before" screenshot on the base branch and the "after" one on its branch (a headless Chrome can do `--screenshot=after.png <url>`), checks them itself, and attaches them on `/go-push` with `gh pr create --attach ./after.png`.
 
 ## Links
 
