@@ -149,12 +149,18 @@ pre {
 }
 
 blockquote {
-  border-left: 2px solid;
-  margin: 40px;
-  padding: 10px 20px;
+  background: #f5f5f5;
+  border-left: 4px solid var(--light-color-secondary);
+  border-radius: 4px;
+  margin: 20px 0;
+  padding: 15px 20px;
+
+  .dark-theme & {
+    background: #323337;
+    border-left-color: var(--dark-color-secondary);
+  }
 
   @media (--phone) {
-    margin: 10px;
     padding: 10px;
   }
 

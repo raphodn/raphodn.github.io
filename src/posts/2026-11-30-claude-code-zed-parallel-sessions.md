@@ -12,6 +12,13 @@ A year ago, I wrote all my code myself. A lot has changed since: these days, AI 
 
 _Updated in December 2026: sessions now keep their worktree until `/go-push`, and I review with `git switch --detach`._
 
+> **TL;DR**
+>
+> - 2 or 3 Claude Code sessions run in parallel in Zed, each in its own git worktree
+> - I review every diff in the main checkout, and only I change what it shows (`git switch --detach`)
+> - two slash commands gate everything: `/go-code` once I've checked the plan, `/go-push` once I've reviewed the diff (or `/go-code-push` for small tasks)
+> - small stacked PRs, and review feedback goes in new commits on top
+
 ## The context
 
 Most of this comes from [betagouv/ma-cantine](https://github.com/betagouv/ma-cantine), a public-sector web app I work on. It can also be applied to [openfoodfacts/open-prices](https://github.com/openfoodfacts/open-prices) which I maintain in my free time.
@@ -77,7 +84,7 @@ When I have feedback, I give it to the session: it applies it in new commits on 
 
 The worktrees are only for the sessions: I never open them. There's one place to review, and it's the main checkout.
 
-![Zed: commit history and diff in the main checkout on the left, a Claude Code session in the Agent Panel on the right, ending with the git switch command and my go push](../images/blog-claude-code-zed.png)
+![Zed: commit history and a commit diff in the main checkout on the left, a Claude Code session running /summary in the Agent Panel, and my list of threads on the right](../images/blog-claude-code-zed.png)
 
 ## The golden rule
 
@@ -104,11 +111,13 @@ And yes I speak English to my agents, even on French projects, helps me maintain
 I started with plain keywords typed in the chat (`go code`, `go push`), then turned them into [skills](https://agentskills.io) that all my agents share. Two reasons:
 
 - with `disable-model-invocation: true`, only I can run them: a session can't decide on its own that it got the go
-- the procedure (worktree, commit rules, PR description, stack) lives in the skill and is only loaded when needed, so my `CLAUDE.md` stays short
+- the procedure (worktree, commit rules, PR description, stack) lives in the skill and is only loaded when needed, so my `AGENTS.md` stays short
 
 `/go-code` exists because checking the direction is cheaper than reviewing a diff: wrong assumptions are easier to catch in a 20-line plan than in a 300-line diff.
 
 `/go-push` exists because of the long CI. I want to review locally first, and push the whole stack of PRs in one go.
+
+For small tasks (a typo, a link, a dependency bump), I don't bother reviewing locally: `/go-code-push` does both in one go. I still check the plan first, and the session stops before pushing anyway if a test fails or the plan had to change. The review then happens on the PR.
 
 Speaking of stacks: I ask for small stacked PRs (one per step), created with [gh stack](https://github.com/github/gh-stack) so GitHub knows they form a stack.
 
